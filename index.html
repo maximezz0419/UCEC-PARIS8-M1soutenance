@@ -38,12 +38,14 @@
                     <li><a href="#research" data-key="activities">ACTIVITÉS</a></li>
                     <li><a href="#equipment" data-key="forums">FORUMS</a></li>
                     <li><a href="#contact" data-key="contact">CONTACT</a></li>
-                    <li><a href="inscription.php" class="register-btn">Inscription</a></li>
+                    <li><a href="#" id="openModal" class="register-btn">Inscription</a></li>
                     <li><a href="#" id="lang-toggle">🇨🇳</a></li>
                 </ul>
             </div>
         </div>
     </nav>
+
+    <div id="message-top"></div>
 
     <section id="home" class="hero">
         <div class="hero-content">
@@ -687,8 +689,59 @@
                 droits réservés</p>
         </div>
     </footer>
+    <!-- Modal 表单 -->
+    <div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>Formulaire d'inscription</h2>
+        <form id="inscription-form">
+        <input type="text" name="nom" placeholder="Nom" required>
+        <input type="text" name="prenom" placeholder="Prénom" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="telephone" placeholder="Téléphone">
+        <select name="id_event" required>
+            <option value="">-- Sélectionnez un événement --</option>
+            <option value="1">Dîner du Nouvel An</option>
+            <option value="2">Tournoi de Basketball</option>
+            <option value="3">Exposition artistique</option>
+        </select>
+        <button type="submit">Valider</button>
+        </form>
+        <div id="message-modal"></div>
+    </div>
+    </div>
+
+    <script>
+    const modal = document.getElementById('modal');
+    document.getElementById('openModal').onclick = () => modal.style.display = 'flex';
+    document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+
+    document.getElementById('inscription-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        const formData = new FormData(this);
+        
+        fetch('inscription.php', { method: 'POST', body: formData })
+        .then(res => res.text())
+        .then(data => {
+            // 显示在页面上方
+            document.getElementById('message-top').innerHTML = data;
+            // 同时在 modal 内显示
+            document.getElementById('message-modal').innerHTML = data;
+            // 提交成功后清空表单
+            if (data.includes('réussie')) this.reset();
+        })
+        .catch(err => {
+            document.getElementById('message-top').innerHTML = "<p class='error'>Erreur : "+err+"</p>";
+        });
+    });
+    </script>
+    
 
     <script src="UCEC-Paris8.js"></script>
+    
+
+
 </body>
 
 </html>
