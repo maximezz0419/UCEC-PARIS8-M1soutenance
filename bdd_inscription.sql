@@ -1,5 +1,5 @@
 -- =====================================================
--- DATABASE SCHEMA : bdd_inscription
+-- DATABASE
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS bdd_inscription
 CHARACTER SET utf8mb4
@@ -8,9 +8,19 @@ COLLATE utf8mb4_general_ci;
 USE bdd_inscription;
 
 -- =====================================================
+-- TABLE 0 : ADMIN
+-- =====================================================
+CREATE TABLE IF NOT EXISTS admin (
+  id_admin INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL, -- 用 password_hash 存密码
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- =====================================================
 -- TABLE 1 : ETUDIANT
 -- =====================================================
-CREATE TABLE etudiant (
+CREATE TABLE IF NOT EXISTS etudiant (
   id_etudiant INT AUTO_INCREMENT PRIMARY KEY,
   nom VARCHAR(80) NOT NULL,
   prenom VARCHAR(80) NOT NULL,
@@ -27,7 +37,7 @@ CREATE TABLE etudiant (
 -- =====================================================
 -- TABLE 2 : EVENEMENT
 -- =====================================================
-CREATE TABLE evenement (
+CREATE TABLE IF NOT EXISTS evenement (
   id_event INT AUTO_INCREMENT PRIMARY KEY,
   titre VARCHAR(200) NOT NULL,
   description TEXT,
@@ -45,7 +55,7 @@ CREATE TABLE evenement (
 -- =====================================================
 -- TABLE 3 : INSCRIPTION
 -- =====================================================
-CREATE TABLE inscription (
+CREATE TABLE IF NOT EXISTS inscription (
   id_inscription INT AUTO_INCREMENT PRIMARY KEY,
   id_etudiant INT NOT NULL,
   id_event INT NOT NULL,
@@ -65,9 +75,9 @@ CREATE TABLE inscription (
     REFERENCES evenement(id_event)
     ON DELETE CASCADE
     ON UPDATE CASCADE,
+  CONSTRAINT uq_inscription UNIQUE (id_etudiant, id_event),
   INDEX idx_event_stat (id_event, statut),
-  INDEX idx_etud_email (id_etudiant, date_inscription),
-  CONSTRAINT uq_inscription UNIQUE (id_etudiant, id_event)  -- 联合唯一索引
+  INDEX idx_etud_email (id_etudiant, date_inscription)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- =====================================================
