@@ -3,44 +3,112 @@ session_start();
 if (!isset($_SESSION['admin'])) { header('Location: login.php'); exit; }
 require '../config.php';
 
-// 简单查询：关联学生和活动
-$sql = "SELECT i.id_inscription, i.date_inscription, i.statut, i.nombre_places, 
-               e.titre AS evenement_titre, et.nom, et.prenom, et.email
-        FROM inscription i
-        JOIN etudiant et ON i.id_etudiant = et.id_etudiant
-        JOIN evenement e ON i.id_event = e.id_event
-        ORDER BY i.date_inscription DESC";
-$stmt = $pdo->query($sql);
-$rows = $stmt->fetchAll();
+$id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <title>Inscriptions</title>
-<style>
-body{font-family:Arial;margin:20px;background:#f4f7fb}
-.table{width:100%;border-collapse:collapse}
-.table th,.table td{padding:8px;border:1px solid #eee;text-align:left}
-</style>
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-<h2>Liste des inscriptions</h2>
-<table class="table">
-  <thead><tr><th>ID</th><th>Événement</th><th>Nom</th><th>Email</th><th>Date</th><th>Statut</th></tr></thead>
-  <tbody>
-    <?php foreach($rows as $r): ?>
-    <tr>
-      <td><?=htmlspecialchars($r['id_inscription'])?></td>
-      <td><?=htmlspecialchars($r['evenement_titre'])?></td>
-      <td><?=htmlspecialchars($r['nom'].' '.$r['prenom'])?></td>
-      <td><?=htmlspecialchars($r['email'])?></td>
-      <td><?=htmlspecialchars($r['date_inscription'])?></td>
-      <td><?=htmlspecialchars($r['statut'])?></td>
-    </tr>
-    <?php endforeach; ?>
-  </tbody>
-</table>
-<p><a href="dashboard.php">← Retour</a></p>
+
+<div class="container">
+
+    <!-- 侧边栏导航 -->
+    <aside class="sidebar">
+        <h2 style="text-align:center; color:#b5895a; margin-bottom:30px;">Admin Panel</h2>
+        <a href="dashboard.php"><i class="fa fa-home"></i> Tableau de bord</a>
+        <a href="evenement.php"><i class="fa fa-calendar-alt"></i> Evénements</a>
+        <a href="inscriptions.php" class="active"><i class="fa fa-clipboard-list"></i> Inscriptions</a>
+        <a href="etudiants.php"><i class="fa fa-user-graduate"></i> Etudiants</a>
+        <a href="logout.php"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>
+    </aside>
+
+    <!-- 主体内容 -->
+    <main class="main">
+        <h1>Inscriptions</h1>
+
+        <?php
+        try {
+            if (!$id_event) {
+                // 🔹 未选择活动，显示活动卡片列表
+                $stmt = $pdo->query("SELECT id_event, titre, date_debut, lieu, capacite FROM evenement ORDER BY date_debut DESC");
+                $events = $stmt->fetchAll();
+
+                if ($events) {
+                    echo "<div class='event-cards'>";
+                    foreach ($events as $e) {
+                        echo "<div class='event-card' onclick=\"location.href='?event={$e['id_event']}'\">
+                                <h3>" . htmlspecialchars($e['titre']) . "</h3>
+                                <p><i class='fa fa-calendar-alt'></i> " . htmlspecialchars($e['date_debut']) . "</p>
+                                <p><i class='fa fa-map-marker-alt'></i> " . htmlspecialchars($e['lieu']) . "</p>
+                                <p><i class='fa fa-users'></i> Capacité: " . htmlspecialchars($e['capacite']) . "</p>
+                              </div>";
+                    }
+                    echo "</div>";
+                } else {
+                    echo "<p class='notice'>Aucun événement trouvé.</p>";
+                }
+            } else {
+                // 🔹 已选择活动，显示该活动报名学生
+                $stmt = $pdo->prepare("
+                    SELECT i.id_inscription, i.date_inscription, i.statut, i.nombre_places, 
+                           et.nom, et.prenom, et.email
+                    FROM inscription i
+                    JOIN etudiant et ON i.id_etudiant = et.id_etudiant
+                    WHERE i.id_event = ?
+                    ORDER BY i.date_inscription DESC
+                ");
+                $stmt->execute([$id_event]);
+                $inscriptions = $stmt->fetchAll();
+
+                // 获取活动标题
+                $stmt = $pdo->prepare("SELECT titre FROM evenement WHERE id_event = ?");
+                $stmt->execute([$id_event]);
+                $event = $stmt->fetch();
+
+                echo "<h2>Inscriptions pour : " . htmlspecialchars($event['titre']) . "</h2>";
+
+                if ($inscriptions) {
+                    echo "<table class='table'>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom</th>
+                                    <th>Email</th>
+                                    <th>Date d’inscription</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>";
+                    foreach ($inscriptions as $r) {
+                        echo "<tr>
+                                <td>" . htmlspecialchars($r['id_inscription']) . "</td>
+                                <td>" . htmlspecialchars($r['prenom'] . ' ' . $r['nom']) . "</td>
+                                <td>" . htmlspecialchars($r['email']) . "</td>
+                                <td>" . htmlspecialchars($r['date_inscription']) . "</td>
+                                <td>" . htmlspecialchars($r['statut'] ?: 'Confirmé') . "</td>
+                              </tr>";
+                    }
+                    echo "</tbody></table>";
+                } else {
+                    echo "<p class='notice'>Aucun étudiant inscrit pour cet événement.</p>";
+                }
+
+                echo "<p class='back'><a href='inscriptions.php'>← Retour à la liste des événements</a></p>";
+            }
+        } catch (PDOException $e) {
+            echo "<p class='notice'>Erreur serveur : " . htmlspecialchars($e->getMessage()) . "</p>";
+        }
+        ?>
+
+    </main>
+
+</div>
+
 </body>
 </html>

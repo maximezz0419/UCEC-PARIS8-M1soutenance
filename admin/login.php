@@ -29,26 +29,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Admin Login</title>
-<style>
-/* 简单样式 */
-body { font-family: Arial, sans-serif; background:#f7f9fc; display:flex; align-items:center; justify-content:center; height:100vh; margin:0;}
-.container { background:#fff; padding:24px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08); width:320px; }
-h2 { text-align:center; color:#007bff; margin:0 0 12px;}
-input { width:100%; padding:10px; margin:8px 0; border:1px solid #ccc; border-radius:4px;}
-button { width:100%; padding:10px; background:#007bff; color:#fff; border:none; border-radius:6px; cursor:pointer;}
-.message { color:#b00020; text-align:center; margin-bottom:8px; }
-</style>
+<title>Connexion</title>
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-<div class="container">
-  <h2>Connexion Admin</h2>
-  <?php if ($message): ?><p class="message"><?=htmlspecialchars($message)?></p><?php endif; ?>
-  <form method="POST">
-    <input name="username" placeholder="Nom d'utilisateur" required>
-    <input name="password" type="password" placeholder="Mot de passe" required>
-    <button type="submit">Se connecter</button>
-  </form>
+
+<div class="login-page">
+    <div class="login-card">
+        <h2>Connexion</h2>
+        <?php if ($message): ?>
+            <p class="notice"><?=htmlspecialchars($message)?></p>
+        <?php endif; ?>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Nom d'utilisateur" required>
+            <input type="password" name="password" placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+    </div>
 </div>
+
 </body>
 </html>
