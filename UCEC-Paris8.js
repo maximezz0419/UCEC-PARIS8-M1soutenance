@@ -1,5 +1,7 @@
 // Underwater Background Animation
         const underwaterBg = document.getElementById('underwater-bg');
+        const maxParticles = 15; // 屏幕上最大粒子数
+        let currentParticles = 0; // 当前粒子数量
         
         // Simple bubble creation - Reduced number
         function createBubbles() {
@@ -16,8 +18,14 @@
         }
 
         // Simple ocean particles
+        const MAX_LEAVES = 7; // 屏幕上最多显示枫叶数量
         function createOceanParticles() {
-            for (let i = 0; i < 20; i++) {
+            // 当前屏幕上已有的枫叶数量
+            const currentLeaves = underwaterBg.querySelectorAll('.ocean-particle').length;
+
+            for (let i = 0; i < 5; i++) {
+                if (currentLeaves + i >= MAX_LEAVES) break; // 超过上限就停止生成
+
                 const particle = document.createElement('div');
                 particle.className = 'ocean-particle';
                 particle.style.width = Math.random() * 4 + 2 + 'px';
@@ -28,6 +36,8 @@
                 underwaterBg.appendChild(particle);
             }
         }
+        
+
 
         // Research Tabs Functionality - Fixed
         const researchTabs = document.querySelectorAll('.research-tab');

@@ -179,13 +179,27 @@ body {
 }
 
 /* Ocean particles */
-.ocean-particle {
+/* .ocean-particle {
     position: absolute;
     background: radial-gradient(circle, var(--accent-color) 0%, rgba(0,119,204,0.4) 50%, transparent 80%);
     border-radius: 50%;
     animation: drift 18s ease-in-out infinite;
     pointer-events: none;
     opacity: 0.6;
+} */
+ .ocean-particle {
+    position: absolute;
+    font-size: 30px;          /* 控制叶子大小，可用 JS 动态修改 */
+    pointer-events: none;
+    opacity: 0; /* 初始隐藏 */             /* 可调节透明度 */
+    animation: drift 10s linear infinite; /* 可以保留原来的动画名称和时间 */
+}
+
+/* 使用 ::before 生成枫叶 emoji */
+.ocean-particle::before {
+    content: "🍁";
+    display: block;
+    transform-origin: center;
 }
 
 @keyframes drift {
