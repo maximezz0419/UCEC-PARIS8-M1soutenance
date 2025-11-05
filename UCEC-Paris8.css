@@ -860,12 +860,13 @@ section {
 
 /* Equipment Section - Organized Categories */
 .equipment-section {
-    background: rgba(253,250,240,0.1); /* 米白淡背景 */
+    background: rgba(253,250,240,0.4); /* 提高透明度，让米白更柔和 */
     border-radius: 30px;
     padding: 80px 60px;
     margin: 0 auto;
     max-width: 1400px;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(222, 184, 135, 0.8); /* 可见边框 */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* 柔和阴影，让整体浮起 */
     position: relative;
     overflow: hidden;
 }
@@ -897,16 +898,18 @@ section {
 }
 
 .equipment-category {
-    background: rgba(253,250,240,0.85); /* 米白半透明 */
-    backdrop-filter: blur(10px);
+    background: #fdfaf0;; /* 稍亮一点，与外层区分 */
+    backdrop-filter: blur(12px);
     border-radius: 20px;
     padding: 35px;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid rgba(222, 184, 135, 0.8); /* 可见边框 */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06); /* 柔和阴影 */
     transition: all 0.4s ease;
     position: relative;
     overflow: hidden;
 }
 
+/* 顶部浅分割线 */
 .equipment-category::before {
     content: '';
     position: absolute;
@@ -914,14 +917,14 @@ section {
     left: 0;
     right: 0;
     height: 4px;
-    background: rgba(0,0,0,0.1); /* 浅灰分割线 */
+    background: linear-gradient(90deg, rgba(0,0,0,0.08), rgba(0,0,0,0.02));
 }
 
 .equipment-category:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
-    border-color: rgba(0,0,0,0.08);
-    background: rgba(253,250,240,0.9);
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(222, 184, 135, 0.3);
+    border-color: rgba(220, 170, 106, 0.8); /* 悬停时更明显 */
+    background: #f9f5ee;
 }
 
 .category-icon {
