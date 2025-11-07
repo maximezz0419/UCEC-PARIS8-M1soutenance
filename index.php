@@ -56,10 +56,24 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
     <div id="message-top"></div>
 
     <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="ocean-title" data-key="title">UCEC PARIS 8</h1>
-            <p class="subtitle" data-key="subtitle">Union des Chercheurs et des Étudiants Chinois à Paris VIII</p>
-        </div>
+    <div class="hero-content">
+    <h1 class="ink-premium-title" data-key="title">UCEC PARIS 8</h1>
+        <p class="subtitle" data-key="subtitle">
+            Union des Chercheurs et des Étudiants Chinois à Paris VIII
+        </p>
+    </div>
+
+    <!-- SVG 滤镜定义：水墨晕染效果 -->
+    <svg width="0" height="0">
+        <filter id="ink-blur">
+            <!-- 模糊墨迹 -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" />
+            <feGaussianBlur stdDeviation="1.2" result="blur"/>
+            <feBlend in="SourceGraphic" in2="blur" mode="multiply" />
+        </filter>
+    </svg>
+
         <a href="#about" class="scroll-btn">
             <div class="scroll-btn-inner">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
