@@ -1,0 +1,13 @@
+.theme-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: inherit;
+  padding: 0 8px;
+  transition: transform 0.3s ease;
+}
+
+.theme-btn:hover {
+  transform: rotate(15deg);
+}

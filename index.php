@@ -17,7 +17,8 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link href="UCEC-Paris8.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link id="theme-link" href="css/UCEC-Paris8-clair.css" rel="stylesheet">
 </head>
 
 <body>
@@ -50,6 +51,11 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
                     <li><a href="#contact" data-key="contact">Contact</a></li>
                     <li><a href="#" id="openModal" class="register-btn">Inscription</a></li>
                     <li><a href="#" id="lang-toggle" aria-label="Changer de langue">🇨🇳</a></li>
+                    <li>
+  <button id="theme-toggle" aria-label="Changer le thème" class="theme-btn">
+    <i class="fa-solid fa-moon"></i>
+  </button>
+</li>
                 </ul>
             </div>
         </div>
@@ -417,7 +423,7 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
         </div>
     </section>
 
-    
+
 
     <section id="equipment" class="fade-in">
         <h2 class="section-title">Inspiration Collective</h2>
@@ -785,7 +791,8 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
 
 
     <script src="UCEC-Paris8.js"></script>
-    
+    <script src="theme-toggle.js"></script>
+
 
 
 </body>
