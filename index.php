@@ -13,8 +13,6 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UCEC-Paris8</title>
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap"
@@ -23,59 +21,64 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
 </head>
 
 <body>
-    <div id="underwater-bg"></div>
+    <!-- 背景特效层：纯装饰，禁止读屏器识别 -->
+    <div id="underwater-bg" aria-hidden="true"></div>
 
-    <nav id="navbar">
+    <!-- ===================== 🧭 导航栏 ===================== -->
+    <nav id="navbar" role="navigation" aria-label="Menu principal">
         <div class="nav-container">
-            <a href="#home" class="logo-container">
-                <img src="images/LOGO-PARIS8.jpg" alt="UCEC Paris 8 Logo" class="logo-img">
+            <!-- 首页链接（logo） -->
+            <a href="#home" class="logo-container" aria-label="Retour à l'accueil">
+                <img src="images/LOGO-PARIS8.jpg" alt="Logo de l'UCEC Paris 8" class="logo-img">
                 <span class="logo-text" data-key="title">UCEC PARIS 8</span>
             </a>
 
+            <!-- 移动端菜单按钮 -->
+            <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Ouvrir le menu de navigation" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
 
-            <div class="mobile-menu-toggle" id="mobile-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-
+            <!-- 导航菜单 -->
             <div class="nav-menu" id="nav-menu">
                 <ul>
-                    <li><a href="#home" data-key="home">ACCUEIL</a></li>
-                    <li><a href="#about" data-key="about">À PROPOS</a></li>
-                    <li><a href="#research" data-key="activities">ACTIVITÉS</a></li>
-                    <li><a href="#equipment" data-key="forums">FORUMS</a></li>
-                    <li><a href="#contact" data-key="contact">CONTACT</a></li>
+                    <li><a href="#home" data-key="home">Accueil</a></li>
+                    <li><a href="#about" data-key="about">À propos</a></li>
+                    <li><a href="#research" data-key="activities">Activités</a></li>
+                    <li><a href="#equipment" data-key="forums">Forums</a></li>
+                    <li><a href="#contact" data-key="contact">Contact</a></li>
                     <li><a href="#" id="openModal" class="register-btn">Inscription</a></li>
-                    <li><a href="#" id="lang-toggle">🇨🇳</a></li>
+                    <li><a href="#" id="lang-toggle" aria-label="Changer de langue">🇨🇳</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div id="message-top"></div>
+    <div id="message-top" aria-live="polite"></div> <!-- 动态提示区，供辅助阅读器实时更新 -->
 
-    <section id="home" class="hero">
-    <div class="hero-content">
-    <h1 class="ink-premium-title" data-key="title">UCEC PARIS 8</h1>
-        <p class="subtitle" data-key="subtitle">
-            Union des Chercheurs et des Étudiants Chinois à Paris VIII
-        </p>
-    </div>
+    <!-- ===================== 🏠 首页（英雄区） ===================== -->
+    <section id="home" class="hero" role="banner" aria-label="Page d'accueil de l'UCEC Paris 8">
+        <div class="hero-content">
+            <h1 class="ink-premium-title" data-key="title">UCEC PARIS 8</h1>
+            <p class="subtitle" data-key="subtitle">
+                Union des Chercheurs et des Étudiants Chinois à Paris VIII
+            </p>
+        </div>
 
-    <!-- SVG 滤镜定义：水墨晕染效果 -->
-    <svg width="0" height="0">
-        <filter id="ink-blur">
-            <!-- 模糊墨迹 -->
-            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" />
-            <feGaussianBlur stdDeviation="1.2" result="blur"/>
-            <feBlend in="SourceGraphic" in2="blur" mode="multiply" />
-        </filter>
-    </svg>
+        <!-- SVG 滤镜定义（纯装饰性） -->
+        <svg width="0" height="0" aria-hidden="true">
+            <filter id="ink-blur">
+                <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" />
+                <feGaussianBlur stdDeviation="1.2" result="blur" />
+                <feBlend in="SourceGraphic" in2="blur" mode="multiply" />
+            </filter>
+        </svg>
 
-        <a href="#about" class="scroll-btn">
-            <div class="scroll-btn-inner">
+        <!-- 向下滚动按钮 -->
+        <a href="#about" class="scroll-btn" aria-label="Faire défiler vers la section À propos">
+            <div class="scroll-btn-inner" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
                 </svg>
@@ -83,7 +86,8 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
         </a>
     </section>
 
-    <section id="about" class="fade-in">
+    <!-- ===================== 📖 关于部分 ===================== -->
+    <section id="about" class="fade-in" role="region" aria-label="Présentation de l'association">
         <h2 class="section-title" data-key="about_section_title">Explorez Notre Univers</h2>
         <div class="about-section">
             <div class="about-hero">
@@ -91,315 +95,329 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
                 <p class="about-description" data-key="about_description">
                     L’Union des Chercheurs et des Étudiants Chinois à Paris VIII (UCEC Paris 8) est une association
                     dynamique qui s’engage à bâtir un pont entre les échanges académiques et culturels sino-européens.
-                    Notre association organise des conférences, ateliers et activités culturelles pour
-                    enrichir la vie universitaire. Nous proposons aussi des sessions de sensibilisation à la prévention
-                    des fraudes téléphoniques, accompagnons les étudiants dans leurs démarches administratives et
-                    offrons un soutien psychologique. Nous veillons enfin à créer un environnement inclusif et
-                    accessible, favorisant l’intégration et l’épanouissement de chaque étudiant.
+                    Notre association organise des conférences, ateliers et activités culturelles pour enrichir la vie universitaire.
+                    Nous proposons aussi des sessions de sensibilisation à la prévention des fraudes téléphoniques,
+                    accompagnons les étudiants dans leurs démarches administratives et offrons un soutien psychologique.
+                    Nous veillons enfin à créer un environnement inclusif et accessible, favorisant l’intégration et l’épanouissement de chaque étudiant.
                 </p>
             </div>
+       
+  
+ <div class="about-grid" role="group" aria-label="Principaux domaines d'action de l'association">
     
-            <div class="about-grid">
+    <div class="about-card" role="article" aria-labelledby="about-card1-title">
+        <span class="about-card-icon" aria-hidden="true">🌏</span>
+        <h4 id="about-card1-title" data-key="about_card1_title">Échanges Sino-Européens</h4>
+        <p data-key="about_card1_text">
+            Nous organisons des séminaires et ateliers entre l’Université Paris 8 et ses partenaires, 
+            favorisant à la fois les échanges académiques et culturels pour enrichir l’expérience des étudiants.
+        </p>
+    </div>
+
+    <div class="about-card" role="article" aria-labelledby="about-card2-title">
+        <span class="about-card-icon" aria-hidden="true">📚</span>
+        <h4 id="about-card2-title" data-key="about_card2_title">Accompagnement Étudiant</h4>
+        <p data-key="about_card2_text">
+            Nous aidons les étudiants dans leurs démarches administratives, proposons un soutien psychologique 
+            et partageons des conseils pratiques pour une vie universitaire réussie.
+        </p>
+    </div>
+
+    <div class="about-card" role="article" aria-labelledby="about-card3-title">
+        <span class="about-card-icon" aria-hidden="true">🤝</span>
+        <h4 id="about-card3-title" data-key="about_card3_title">Inclusion et Solidarité</h4>
+        <p data-key="about_card3_text">
+            Nous œuvrons pour un environnement accessible et inclusif, en soutenant tous les étudiants, 
+            y compris ceux avec des besoins spécifiques, pour favoriser leur intégration et épanouissement.
+        </p>
+    </div>
+
+</div>
+
+<div class="achievements-grid" role="region" aria-label="Nos réalisations et statistiques">
     
-                <div class="about-card">
-                    <span class="about-card-icon">🌏</span>
-                    <h4 data-key="about_card1_title">Échanges Sino-Européens</h4>
-                    <p data-key="about_card1_text">
-                        Nous organisons des séminaires et ateliers entre l’Université Paris 8 et ses partenaires, 
-                        favorisant à la fois les échanges académiques et culturels pour enrichir l’expérience des étudiants.
-                    </p>
-                </div>
-            
-                <div class="about-card">
-                    <span class="about-card-icon">📚</span>
-                    <h4 data-key="about_card2_title">Accompagnement Étudiant</h4>
-                    <p data-key="about_card2_text">
-                        Nous aidons les étudiants dans leurs démarches administratives, proposons un soutien psychologique 
-                        et partageons des conseils pratiques pour une vie universitaire réussie.
-                    </p>
-                </div>
-            
-                <div class="about-card">
-                    <span class="about-card-icon">🤝</span>
-                    <h4 data-key="about_card3_title">Inclusion et Solidarité</h4>
-                    <p data-key="about_card3_text">
-                        Nous œuvrons pour un environnement accessible et inclusif, en soutenant tous les étudiants, 
-                        y compris ceux avec des besoins spécifiques, pour favoriser leur intégration et épanouissement.
-                    </p>
-                </div>
-            
-            </div>
-            
-    
-            <div class="achievements-grid">
-    
-                <div class="achievement-item">
-                    <div class="achievement-number">55</div>
-                    <div class="achievement-label" data-key="achievement_members">Membres Totals</div>
-                </div>
-            
-                <div class="achievement-item">
-                    <div class="achievement-number">27</div>
-                    <div class="achievement-label" data-key="achievement_events">Événements Organisés</div>
-                </div>
-            
-                <div class="achievement-item">
-                    <div class="achievement-number">426</div>
-                    <div class="achievement-label" data-key="achievement_students">Étudiants Accompagnés</div>
-                </div>
-            
-                <div class="achievement-item">
-                    <div class="achievement-number">16</div>
-                    <div class="achievement-label" data-key="achievement_workshops">Visites & Ateliers</div>
-                </div>
-            
-            </div>
-            
+    <div class="achievement-item" role="group" aria-label="Nombre total de membres">
+        <div class="achievement-number" role="text">55</div>
+        <div class="achievement-label" data-key="achievement_members">Membres Totals</div>
+    </div>
+
+    <div class="achievement-item" role="group" aria-label="Nombre d'événements organisés">
+        <div class="achievement-number" role="text">27</div>
+        <div class="achievement-label" data-key="achievement_events">Événements Organisés</div>
+    </div>
+
+    <div class="achievement-item" role="group" aria-label="Nombre d'étudiants accompagnés">
+        <div class="achievement-number" role="text">426</div>
+        <div class="achievement-label" data-key="achievement_students">Étudiants Accompagnés</div>
+    </div>
+
+    <div class="achievement-item" role="group" aria-label="Nombre total de visites et d'ateliers">
+        <div class="achievement-number" role="text">16</div>
+        <div class="achievement-label" data-key="achievement_workshops">Visites & Ateliers</div>
+    </div>
+
+</div>
+</div>
+</section>
+
+
+    <section id="research" class="research-section fade-in" role="region" aria-label="Activités et Projets de l'UCEC Paris 8">
+    <div class="research-container">
+
+        <!-- 侧边栏 tab -->
+        <div class="research-sidebar" role="tablist" aria-label="Sélection des projets">
+            <button class="research-tab active" data-tab="ucec-credit" role="tab" aria-selected="true" aria-controls="ucec-credit" id="ucec-credit-tab">
+                Activités pratiques et crédits officiels <br>Univ-Paris8 2025
+            </button>
+            <button class="research-tab" data-tab="zhongqiu" role="tab" aria-selected="false" aria-controls="zhongqiu" id="zhongqiu-tab">
+                zhongqiu daitianxie
+            </button>
+            <button class="research-tab" data-tab="expoeaji" role="tab" aria-selected="false" aria-controls="expoeaji" id="expoeaji-tab">
+                Exposition <br>Échange artistique jeunesse et interculturels 2024
+            </button>
+            <button class="research-tab" data-tab="food" role="tab" aria-selected="false" aria-controls="food" id="food-tab">
+                Concours du Dîner <br>Nouvel An 2024
+            </button>
+            <button class="research-tab" data-tab="basket" role="tab" aria-selected="false" aria-controls="basket" id="basket-tab">
+                Tournoi de basket<br>1ère édition 2023
+            </button>
+            <button class="research-tab" data-tab="qiankun" role="tab" aria-selected="false" aria-controls="qiankun" id="qiankun-tab">
+                Exposition <br>« QIAN KUN » 2023
+            </button>
         </div>
-    </section>
-    
 
-    <section id="research" class="research-section fade-in">
-        <div class="research-container">
-            <div class="research-sidebar">
-                <button class="research-tab active" data-tab="ucec-credit">Activités pratiques et crédits officiels <br>Univ-Paris8 2025</button>
-                <button class="research-tab" data-tab="zhongqiu">zhongqiu daitianxie</button>
-                <button class="research-tab" data-tab="expoeaji">Exposition <br>Échange artistique jeunesse et interculturels 2024</button>
-                <button class="research-tab" data-tab="food">Concours du Dîner <br>Nouvel An 2024</button>
-                <button class="research-tab" data-tab="basket">Tournoi de basket<br>1ère édition 2023</button>
-                <button class="research-tab" data-tab="qiankun">Exposition <br>« QIAN KUN » 2023</button>
-            </div>
+        <!-- 内容区 -->
+        <div class="research-content-area">
 
-            <div class="research-content-area">
-                <div class="research-content active" id="ucec-credit">
-                    <h3>UCEC-Paris8 lance officiellement le système d’activités pratiques et d’échange de crédits</h3>
-                    <p>En 2025, l’UCEC-Paris8 et le Service de la vie étudiante ont officiellement lancé un mécanisme d’activités pratiques et d’échange de crédits, afin d’encourager les étudiants chinois de Paris 8 à s’impliquer dans le bénévolat et à faire reconnaître leurs engagements dans leur parcours académique.</p>
+            <div class="research-content active" id="ucec-credit" role="tabpanel" aria-labelledby="ucec-credit-tab">
+                <h3>UCEC-Paris8 lance officiellement le système d’activités pratiques et d’échange de crédits</h3>
+                <p>En 2025, l’UCEC-Paris8 et le Service de la vie étudiante ont officiellement lancé un mécanisme d’activités pratiques et d’échange de crédits, afin d’encourager les étudiants chinois de Paris 8 à s’impliquer dans le bénévolat et à faire reconnaître leurs engagements dans leur parcours académique.</p>
 
-                    <div class="research-stats">
-                        <div class="stat-item">
-                            <span class="label">Plus d’informations : </span>
-                                <a href="https://mp.weixin.qq.com/s/FoForiKNLNM-XjIe2uY11g" target="_blank" rel="noopener noreferrer">Cliquez ici</a>
-                        </div>
+                <div class="research-stats" role="group" aria-label="Plus d’informations sur le système de crédits">
+                    <div class="stat-item">
+                        <span class="label">Plus d’informations : </span>
+                        <a href="https://mp.weixin.qq.com/s/FoForiKNLNM-XjIe2uY11g" target="_blank" rel="noopener noreferrer">Cliquez ici</a>
                     </div>
+                </div>
 <br>
-                    <h4>Retour sur l’événement👇</h4>
+                <h4>Retour sur l’événement👇</h4>
 
-                    <div class="research-details">
-                        <div class="detail-card">
-                            <h4>Soirée des Lanternes</h4>
-                            <img src="images/activite1.jpg" alt="activite1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                        </div>
-                        <div class="detail-card">
-                            <h4>Activité universitaire</h4>
-                            <img src="images/activite2.jpg" alt="activite2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                        </div>
+                <div class="research-details">
+                    <div class="detail-card" role="group" aria-label="Soirée des Lanternes">
+                        <h4>Soirée des Lanternes</h4>
+                        <img src="images/activite1.jpg" alt="activite1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                     </div>
-                </div>
-
-                <div class="research-content" id="zhongqiu">
-                    <h3>中秋<br>待填写</h3>
-                    <p>文字介绍 待填写</p>
-
-                    <div class="research-stats">
-                        <div class="stat-item">
-                            <span class="number">xx</span>
-                            <span class="label">xx</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="number">xx</span>
-                            <span class="label">xx</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="number">xx</span>
-                            <span class="label">xx</span>
-                        </div>
-                    </div>
-
-                    <div class="research-details">
-                        <div class="detail-card">
-                            <img src="images/zhongqiu1.jpg" alt="zhongqiu1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>xx</p>
-                        </div>
-                        <div class="detail-card">
-                            <img src="images/zhongqiu2.jpg" alt="zhongqiu2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>xx</p>
-                        </div>
-                        <div class="detail-card">
-                            <img src="images/zhongqiu3.jpg" alt="zhongqiu3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>xx</p>
-                        </div>
-                        <div class="detail-card">
-                            <img src="images/zhongqiu4.jpg" alt="zhongqiu4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>xx</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="research-content" id="expoeaji">
-                        <h3>Une expo par des jeunes, pour des jeunes et avec des jeunes</h3>
-                        <p>Un espace de jeunesse, <br>un art sans frontières, <br>nous ne parlons que de ce que nous aimons.</p>
-                    
-                        <div class="research-stats">
-                            <div class="stat-item">
-                                <span class="number">22/04/2024</span>
-                                <span class="label">Date</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="number">12h~20h</span>
-                                <span class="label">Horaires</span>
-                            </div>
-                        </div>
-                    
-                        <div class="research-details">
-                            <div class="detail-card">
-                                <img src="images/photo1.png" alt="photo1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                                <p>La photographie est une compétence importante qui m'aide à garder mes souvenirs clairs et vivants, et plus important encore, qui me permet de partager avec d'autres le bonheur et la beauté que j'ai vécue. Avec mes photos, j'espere pouvoir vous emmener jusqu'à la captivante partie occidentale de la Chine, un endroit qui m'a vraiment fascine en 2023.
-                                    <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- JANICE HE</p>
-                            </div>
-                            <div class="detail-card">
-                                <img src="images/photo4.png" alt="photo2" style="max-width:100%; height:auto; display:block; margin:0 auto;"> 
-                                <p>Etudiant à Ivry sur Seine, de par mes deux parents architectes, je me suis rapidement tourné vers la photo d'architecture, en particulier la photo des grands ensembles et bâtiments de banlieues, des pépites architecturales quel on oublie souvent que j'ai choisi de mettre en lumière. 
-                                    <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--Jules HEUZE</p>
-                            </div>
-                            <div class="detail-card">
-                                <img src="images/photo3.png" alt="photo3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                                <p>Mon art n'est pas specialement engagé, j'aime juste partager mes ceuvres avec le public et entendre les differentes interprétations que peuvent avoir les gens sur une meme toile. 
-                                    <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- MBY</p>
-                            </div>
-                            <div class="detail-card">
-                                <img src="images/photo2.png" alt="photo4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                                <p>Étant en contact avec la peinture depuis petite, ça a vite été une passion à côté de l'école. Les techniques sont infinies et les corps à peindre sont tous uniques alors rien ne se ressemble.
-                                    <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- CLARYSSE</p>
-                            </div>
-                        </div>
-                    </div>
-                
-
-                    <div class="research-content" id="food">
-                        <h3>Concours du Dîner 2024</h3>
-                        <p>Activité de préparation de dîners du Nouvel An créatifs par des étudiants à l'étranger. Chaque plat reflète le goût de la maison et la mémoire culturelle, mettant en valeur le partage des traditions et la créativité culinaire des étudiants.</p>
-                    
-                        <div class="research-stats">
-                            <div class="stat-item">
-                                <span class="number">86</span>
-                                <span class="label">Plats participants</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="number">11</span>
-                                <span class="label">Étudiants participants</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="number">1187</span>
-                                <span class="label">Nombre total de votes</span>
-                            </div>
-                        </div>
-                    
-                        <div class="research-details">
-                            <div class="detail-card">
-                                <img src="images/Food1.png" alt="Food1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                                <p>À tous les matins d’efforts de l’an passé et à toutes les nuits de douceur.</p>
-                            </div>
-                            <div class="detail-card">
-                                <img src="images/Food2.jpg" alt="Food2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                                <p>Les étudiants partagent un dîner du Nouvel An mêlant saveurs du Nord et du Sud, créant une grande famille de bonheur.</p>
-                            </div>
-                            <div class="detail-card">
-                                <img src="images/Food3.jpg" alt="Food3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                                <p>Après six ans loin de chez soi, chaque dîner du Nouvel An devient un moment précieux, éveillant la nostalgie et le désir de se retrouver en famille.                                </p>
-                            </div>
-                            <div class="detail-card">
-                                <img src="images/Food4.jpg" alt="Food4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                                <p>Une grande fusion de cuisines. Champagne et coupes brillantes, la nuit du Nouvel An s’éternise.</p>
-                            </div>
-                        </div>
-                    </div>
-                
-
-                <div class="research-content" id="basket">
-                    <h3>1ère édition du tournoi de basketball<br>Université Paris-Saclay (UPS)</h3>
-                    <p>Sur le terrain, ils se battent avec énergie, chaque mouvement témoignant de leur passion pour le basketball. Qu'il s'agisse de la coordination lors des transitions offense-défense ou du tir décisif dans les dernières secondes, tout reflète la compétence et l'entente de l'équipe. </p>
-
-                    <div class="research-stats">
-                        <div class="stat-item">
-                            <span class="number">New Storm</span>
-                            <span class="label">Champion</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="number">GIF Warriors</span>
-                            <span class="label">Deuxième place</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="number">Group Chat 10</span>
-                            <span class="label">Troisième place</span>
-                        </div>
-                    </div>
-
-                    <div class="research-details">
-                        <div class="detail-card">
-                            <img src="images/basket1.jpg" alt="basket1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>Shot décisif</p>
-                        </div>
-                        <div class="detail-card">
-                            <img src="images/basket2.jpg" alt="basket2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>Élaboration de la tactique</p>
-                        </div>
-                        <div class="detail-card">
-                            <img src="images/basket3.jpg" alt="basket3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>Combat pour le rebond</p>
-                        </div>
-                        <div class="detail-card">
-                            <img src="images/basket4.jpg" alt="basket4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>Motiver l'équipe</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="research-content" id="qiankun">
-                    <h3>Exposition « QIAN KUN » 2023</h3>
-                    <p>Dans cette exposition d'art, vous entrerez dans le monde oriental de ces plus de 20 artistes chinois et français. Ils démontrent leur compréhension de la philosophie orientale ancienne sous diverses formes artistiques. À travers leurs œuvres, vous réapprendrez à comprendre la nature, le monde et l'univers.</p>
-
-                    <div class="research-stats">
-                        <div class="stat-item">
-                            <span class="number">2</span>
-                            <span class="label">Durée</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="number">14</span>
-                            <span class="label">Programme total</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="number">22</span>
-                            <span class="label">Artiste</span>
-                        </div>
-                    </div>
-
-                    <div class="research-details">
-                        <div class="detail-card">
-                            <h4>Souffle et Grâce</h4>
-                            <img src="images/Modern Self1.png" alt="Modern Self1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>La danse devient souffle et élégance, un dialogue entre vie et fragilité humaine, révélant l’éternel cycle de l’existence.</p>
-                        </div>
-                        <div class="detail-card">
-                            <h4>Rituel et Sérénité</h4>
-                            <img src="images/Modern Self2.png" alt="Modern Self2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.</p>
-                        </div>
-                        <div class="detail-card">
-                            <h4>Rituel et Sérénité</h4>
-                            <img src="images/Modern Self3.png" alt="Modern Self3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.</p>
-                        </div>
-                        <div class="detail-card">
-                            <h4>Probiotics Treatment</h4>
-                            <img src="images/Modern Self4.png" alt="Modern Self4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                            <p>Developing beneficial bacterial treatments to boost coral immune systems and resistance
-                                to bleaching.</p>
-                        </div>
+                    <div class="detail-card" role="group" aria-label="Activité universitaire">
+                        <h4>Activité universitaire</h4>
+                        <img src="images/activite2.jpg" alt="activite2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                     </div>
                 </div>
             </div>
+
+            <div class="research-content" id="zhongqiu" role="tabpanel" aria-labelledby="zhongqiu-tab">
+                <h3>中秋<br>待填写</h3>
+                <p>文字介绍 待填写</p>
+
+                <div class="research-stats" role="group" aria-label="Statistiques pour 中秋">
+                    <div class="stat-item">
+                        <span class="number">xx</span>
+                        <span class="label">xx</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="number">xx</span>
+                        <span class="label">xx</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="number">xx</span>
+                        <span class="label">xx</span>
+                    </div>
+                </div>
+
+                <div class="research-details">
+                    <div class="detail-card" role="group" aria-label="中秋活动 1">
+                        <img src="images/zhongqiu1.jpg" alt="zhongqiu1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <p>xx</p>
+                    </div>
+                    <div class="detail-card" role="group" aria-label="中秋活动 2">
+                        <img src="images/zhongqiu2.jpg" alt="zhongqiu2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <p>xx</p>
+                    </div>
+                    <div class="detail-card" role="group" aria-label="中秋活动 3">
+                        <img src="images/zhongqiu3.jpg" alt="zhongqiu3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <p>xx</p>
+                    </div>
+                    <div class="detail-card" role="group" aria-label="中秋活动 4">
+                        <img src="images/zhongqiu4.jpg" alt="zhongqiu4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <p>xx</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="research-content" id="expoeaji" role="tabpanel" aria-labelledby="expoeaji-tab">
+                <h3>Une expo par des jeunes, pour des jeunes et avec des jeunes</h3>
+                <p>Un espace de jeunesse, <br>un art sans frontières, <br>nous ne parlons que de ce que nous aimons.</p>
+
+                <div class="research-stats" role="group" aria-label="Statistiques de l'exposition EAJI">
+                    <div class="stat-item">
+                        <span class="number">22/04/2024</span>
+                        <span class="label">Date</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="number">12h~20h</span>
+                        <span class="label">Horaires</span>
+                    </div>
+                </div>
+
+                <div class="research-details">
+                    <div class="detail-card" role="group" aria-label="Photo Janice HE">
+                        <img src="images/photo1.png" alt="photo1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <p>La photographie est une compétence importante qui m'aide à garder mes souvenirs clairs et vivants, et plus important encore, qui me permet de partager avec d'autres le bonheur et la beauté que j'ai vécue. Avec mes photos, j'espere pouvoir vous emmener jusqu'à la captivante partie occidentale de la Chine, un endroit qui m'a vraiment fascine en 2023.
+                            <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- JANICE HE</p>
+                    </div>
+                    <div class="detail-card" role="group" aria-label="Photo Jules HEUZE">
+                        <img src="images/photo4.png" alt="photo2" style="max-width:100%; height:auto; display:block; margin:0 auto;"> 
+                        <p>Etudiant à Ivry sur Seine, de par mes deux parents architectes, je me suis rapidement tourné vers la photo d'architecture, en particulier la photo des grands ensembles et bâtiments de banlieues, des pépites architecturales quel on oublie souvent que j'ai choisi de mettre en lumière. 
+                            <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--Jules HEUZE</p>
+                    </div>
+                    <div class="detail-card" role="group" aria-label="Photo MBY">
+                        <img src="images/photo3.png" alt="photo3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <p>Mon art n'est pas specialement engagé, j'aime juste partager mes ceuvres avec le public et entendre les differentes interprétations que peuvent avoir les gens sur une meme toile. 
+                            <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- MBY</p>
+                    </div>
+                    <div class="detail-card" role="group" aria-label="Photo CLARYSSE">
+                        <img src="images/photo2.png" alt="photo4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <p>Étant en contact avec la peinture depuis petite, ça a vite été une passion à côté de l'école. Les techniques sont infinies et les corps à peindre sont tous uniques alors rien ne se ressemble.
+                            <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- CLARYSSE</p>
+                    </div>
+                </div>
+            </div>
+                
+
+                    <div class="research-content" id="food" role="tabpanel" aria-labelledby="food-tab">
+    <h3>Concours du Dîner 2024</h3>
+    <p>Activité de préparation de dîners du Nouvel An créatifs par des étudiants à l'étranger. Chaque plat reflète le goût de la maison et la mémoire culturelle, mettant en valeur le partage des traditions et la créativité culinaire des étudiants.</p>
+
+    <div class="research-stats" role="group" aria-label="Statistiques du concours du dîner">
+        <div class="stat-item">
+            <span class="number">86</span>
+            <span class="label">Plats participants</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">11</span>
+            <span class="label">Étudiants participants</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">1187</span>
+            <span class="label">Nombre total de votes</span>
+        </div>
+    </div>
+
+    <div class="research-details">
+        <div class="detail-card" role="group" aria-label="Photo Food1">
+            <img src="images/Food1.png" alt="Food1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>À tous les matins d’efforts de l’an passé et à toutes les nuits de douceur.</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Photo Food2">
+            <img src="images/Food2.jpg" alt="Food2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Les étudiants partagent un dîner du Nouvel An mêlant saveurs du Nord et du Sud, créant une grande famille de bonheur.</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Photo Food3">
+            <img src="images/Food3.jpg" alt="Food3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Après six ans loin de chez soi, chaque dîner du Nouvel An devient un moment précieux, éveillant la nostalgie et le désir de se retrouver en famille.</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Photo Food4">
+            <img src="images/Food4.jpg" alt="Food4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Une grande fusion de cuisines. Champagne et coupes brillantes, la nuit du Nouvel An s’éternise.</p>
+        </div>
+    </div>
+</div>
+
+<div class="research-content" id="basket" role="tabpanel" aria-labelledby="basket-tab">
+    <h3>1ère édition du tournoi de basketball<br>Université Paris-Saclay (UPS)</h3>
+    <p>Sur le terrain, ils se battent avec énergie, chaque mouvement témoignant de leur passion pour le basketball. Qu'il s'agisse de la coordination lors des transitions offense-défense ou du tir décisif dans les dernières secondes, tout reflète la compétence et l'entente de l'équipe.</p>
+
+    <div class="research-stats" role="group" aria-label="Statistiques du tournoi de basketball">
+        <div class="stat-item">
+            <span class="number">New Storm</span>
+            <span class="label">Champion</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">GIF Warriors</span>
+            <span class="label">Deuxième place</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">Group Chat 10</span>
+            <span class="label">Troisième place</span>
+        </div>
+    </div>
+
+    <div class="research-details">
+        <div class="detail-card" role="group" aria-label="Photo basket1">
+            <img src="images/basket1.jpg" alt="basket1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Shot décisif</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Photo basket2">
+            <img src="images/basket2.jpg" alt="basket2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Élaboration de la tactique</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Photo basket3">
+            <img src="images/basket3.jpg" alt="basket3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Combat pour le rebond</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Photo basket4">
+            <img src="images/basket4.jpg" alt="basket4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Motiver l'équipe</p>
+        </div>
+    </div>
+</div>
+
+<div class="research-content" id="qiankun" role="tabpanel" aria-labelledby="qiankun-tab">
+    <h3>Exposition « QIAN KUN » 2023</h3>
+    <p>Dans cette exposition d'art, vous entrerez dans le monde oriental de ces plus de 20 artistes chinois et français. Ils démontrent leur compréhension de la philosophie orientale ancienne sous diverses formes artistiques. À travers leurs œuvres, vous réapprendrez à comprendre la nature, le monde et l'univers.</p>
+
+    <div class="research-stats" role="group" aria-label="Statistiques de l'exposition QIAN KUN">
+        <div class="stat-item">
+            <span class="number">2</span>
+            <span class="label">Durée</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">14</span>
+            <span class="label">Programme total</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">22</span>
+            <span class="label">Artiste</span>
+        </div>
+    </div>
+
+    <div class="research-details">
+        <div class="detail-card" role="group" aria-label="Souffle et Grâce">
+            <h4>Souffle et Grâce</h4>
+            <img src="images/Modern Self1.png" alt="Modern Self1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>La danse devient souffle et élégance, un dialogue entre vie et fragilité humaine, révélant l’éternel cycle de l’existence.</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Rituel et Sérénité 1">
+            <h4>Rituel et Sérénité</h4>
+            <img src="images/Modern Self2.png" alt="Modern Self2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Rituel et Sérénité 2">
+            <h4>Rituel et Sérénité</h4>
+            <img src="images/Modern Self3.png" alt="Modern Self3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.</p>
+        </div>
+        <div class="detail-card" role="group" aria-label="Probiotics Treatment">
+            <h4>Probiotics Treatment</h4>
+            <img src="images/Modern Self4.png" alt="Modern Self4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <p>Developing beneficial bacterial treatments to boost coral immune systems and resistance to bleaching.</p>
+        </div>
+    </div>
+</div>
+</div>
         </div>
     </section>
+
+    
 
     <section id="equipment" class="fade-in">
         <h2 class="section-title">Inspiration Collective</h2>

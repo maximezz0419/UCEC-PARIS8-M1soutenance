@@ -239,7 +239,7 @@ nav {
     top: 0;
     width: 100%;
     padding: 20px 50px;
-    background: rgba(253,250,240,0.95); /* 米白半透明 */
+    background: linear-gradient(135deg, rgba(245, 240, 220, 0.95), rgba(250, 237, 230, 0.95)); /* 浅米色渐变 */
     backdrop-filter: blur(10px);
     z-index: 1000;
     transition: all 0.3s ease;
@@ -248,7 +248,7 @@ nav {
 
 nav.scrolled {
     padding: 15px 50px;
-    background: rgba(253,250,240,0.98);
+    background: linear-gradient(135deg, rgba(245, 240, 220, 0.95), rgba(250, 237, 230, 0.95)); /* 浅米色渐变 */
     box-shadow: 0 8px 32px rgba(0,0,0,0.05);
 }
 
@@ -1354,7 +1354,7 @@ section {
 
 /* Footer - Clean and Fixed Design */
 footer {
-    background: linear-gradient(135deg, rgba(245, 245, 220, 0.95), rgba(250, 240, 230, 0.95)); /* 浅米色渐变 */
+    background: linear-gradient(135deg, rgba(245, 240, 220, 0.95), rgba(250, 237, 230, 0.95)); /* 浅米色渐变 */
     border-top: 2px solid rgba(222, 184, 135, 0.8);
     padding: 80px 50px 60px;
     margin-top: 120px;
