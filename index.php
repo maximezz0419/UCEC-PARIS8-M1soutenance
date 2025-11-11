@@ -626,35 +626,51 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
             </div>
 
             <form class="contact-form" action="send-mail.php" method="POST" enctype="multipart/form-data">
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Nom" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Email" required>
-                </div>
-                <div class="form-group">
-                    <input type="text" name="phone" placeholder="Téléphone" required>
-                </div>
-                <div class="form-group">
-                    <input type="text" name="organization" placeholder="Institution / Organisation" required>
-                </div>
-                <div class="form-group">
-                    <select name="type" required>
-                        <option value="">Type de demande</option>
-                        <option value="Demande de collaboration">Demande de collaboration</option>
-                        <option value="Question administrative">Question administrative</option>
-                        <option value="Conseil académique">Conseil académique</option>
-                        <option value="Autre">Autre</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <textarea name="message" rows="6" placeholder="Message" required></textarea>
-                </div>
-                <div class="form-group">
-                    <input type="file" name="attachment">
-                </div>
-                <button type="submit" class="dive-btn">Envoyer le message</button>
-            </form>
+
+  <div class="form-group">
+    <label for="name">Nom</label>
+    <input type="text" id="name" name="name" placeholder="Ex: John Doe" required>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="example@example.com" required>
+  </div>
+
+  <div class="form-group">
+    <label for="phone">Téléphone</label>
+    <input type="text" id="phone" name="phone" placeholder="+33 x xx xx xx xx" required>
+  </div>
+
+  <div class="form-group">
+    <label for="organization">Institution / Organisation</label>
+    <input type="text" id="organization" name="organization" placeholder="Institution / Organisation" required>
+  </div>
+
+  <div class="form-group">
+    <label for="type">Type de demande</label>
+    <select id="type" name="type" required>
+      <option value="">Sélectionnez un type</option>
+      <option value="Demande de collaboration">Demande de collaboration</option>
+      <option value="Question administrative">Question administrative</option>
+      <option value="Conseil académique">Conseil académique</option>
+      <option value="Autre">Autre</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="6" placeholder="Mettre votre message ici" required></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="attachment">Pièce jointe</label>
+    <input type="file" id="attachment" name="attachment">
+  </div>
+
+  <button type="submit" class="dive-btn">Envoyer le message</button>
+</form>
+
             
         </div>
     </section>
