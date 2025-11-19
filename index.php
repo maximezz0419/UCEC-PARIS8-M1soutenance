@@ -49,7 +49,7 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
                     <li><a href="#research" data-key="activities">Activités</a></li>
                     <li><a href="#equipment" data-key="forums">Forums</a></li>
                     <li><a href="#contact" data-key="contact">Contact</a></li>
-                    <li><a href="#" id="openModal" class="register-btn">Inscription</a></li>
+                    <li><a href="#" id="openModal" class="register-btn" data-key="inscription">Inscription</a></li>
                     <li><a href="#" id="lang-toggle" aria-label="Changer de langue">🇨🇳</a></li>
                     <li>
   <button id="theme-toggle" aria-label="Changer le thème" class="theme-btn">
@@ -170,51 +170,52 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
     <section id="research" class="research-section fade-in" role="region" aria-label="Activités et Projets de l'UCEC Paris 8">
     <div class="research-container">
 
-        <!-- 侧边栏 tab -->
-        <div class="research-sidebar" role="tablist" aria-label="Sélection des projets">
-            <button class="research-tab active" data-tab="ucec-credit" role="tab" aria-selected="true" aria-controls="ucec-credit" id="ucec-credit-tab">
-                Activités pratiques et crédits officiels <br>Univ-Paris8 2025
-            </button>
-            <button class="research-tab" data-tab="zhongqiu" role="tab" aria-selected="false" aria-controls="zhongqiu" id="zhongqiu-tab">
-                zhongqiu daitianxie
-            </button>
-            <button class="research-tab" data-tab="expoeaji" role="tab" aria-selected="false" aria-controls="expoeaji" id="expoeaji-tab">
-                Exposition <br>Échange artistique jeunesse et interculturels 2024
-            </button>
-            <button class="research-tab" data-tab="food" role="tab" aria-selected="false" aria-controls="food" id="food-tab">
-                Concours du Dîner <br>Nouvel An 2024
-            </button>
-            <button class="research-tab" data-tab="basket" role="tab" aria-selected="false" aria-controls="basket" id="basket-tab">
-                Tournoi de basket<br>1ère édition 2023
-            </button>
-            <button class="research-tab" data-tab="qiankun" role="tab" aria-selected="false" aria-controls="qiankun" id="qiankun-tab">
-                Exposition <br>« QIAN KUN » 2023
-            </button>
-        </div>
+       <!-- 侧边栏 tab -->
+<div class="research-sidebar" role="tablist" aria-label="Sélection des projets">
+    <button class="research-tab active" data-tab="ucec-credit" data-key="ucec_credit" role="tab" aria-selected="true" aria-controls="ucec-credit" id="ucec-credit-tab">
+        Activités pratiques et crédits officiels <br>Univ-Paris8 2025
+    </button>
+    <button class="research-tab" data-tab="zhongqiu" data-key="zhongqiu" role="tab" aria-selected="false" aria-controls="zhongqiu" id="zhongqiu-tab">
+        zhongqiu daitianxie
+    </button>
+    <button class="research-tab" data-tab="expoeaji" data-key="expoeaji" role="tab" aria-selected="false" aria-controls="expoeaji" id="expoeaji-tab">
+        Exposition <br>Échange artistique jeunesse et interculturels 2024
+    </button>
+    <button class="research-tab" data-tab="food" data-key="food" role="tab" aria-selected="false" aria-controls="food" id="food-tab">
+        Concours du Dîner <br>Nouvel An 2024
+    </button>
+    <button class="research-tab" data-tab="basket" data-key="basket" role="tab" aria-selected="false" aria-controls="basket" id="basket-tab">
+        Tournoi de basket<br>1ère édition 2023
+    </button>
+    <button class="research-tab" data-tab="qiankun" data-key="qiankun" role="tab" aria-selected="false" aria-controls="qiankun" id="qiankun-tab">
+        Exposition <br>« QIAN KUN » 2023
+    </button>
+</div>
+
 
         <!-- 内容区 -->
         <div class="research-content-area">
 
             <div class="research-content active" id="ucec-credit" role="tabpanel" aria-labelledby="ucec-credit-tab">
-                <h3>UCEC-Paris8 lance officiellement le système d’activités pratiques et d’échange de crédits</h3>
-                <p>En 2025, l’UCEC-Paris8 et le Service de la vie étudiante ont officiellement lancé un mécanisme d’activités pratiques et d’échange de crédits, afin d’encourager les étudiants chinois de Paris 8 à s’impliquer dans le bénévolat et à faire reconnaître leurs engagements dans leur parcours académique.</p>
+                <h3 data-key="ucec_credit_title">UCEC-Paris8 lance officiellement le système d’activités pratiques et d’échange de crédits</h3>
+                <p data-key="ucec_credit_text">En 2025, l’UCEC-Paris8 et le Service de la vie étudiante ont officiellement lancé un mécanisme d’activités pratiques et d’échange de crédits, afin d’encourager les étudiants chinois de Paris 8 à s’impliquer dans le bénévolat et à faire reconnaître leurs engagements dans leur parcours académique.</p>
 
                 <div class="research-stats" role="group" aria-label="Plus d’informations sur le système de crédits">
                     <div class="stat-item">
-                        <span class="label">Plus d’informations : </span>
-                        <a href="https://mp.weixin.qq.com/s/FoForiKNLNM-XjIe2uY11g" target="_blank" rel="noopener noreferrer">Cliquez ici</a>
+                        <span class="label" data-key="ucec_credit_more_info_label">Plus d’informations : </span>
+                        <a href="https://mp.weixin.qq.com/s/FoForiKNLNM-XjIe2uY11g" target="_blank" rel="noopener noreferrer" data-key="ucec_credit_more_info_link">Cliquez ici</a>
                     </div>
                 </div>
 <br>
-                <h4>Retour sur l’événement👇</h4>
+                <h4 data-key="ucec_credit_event_title">Retour sur l’événement👇</h4>
 
                 <div class="research-details">
                     <div class="detail-card" role="group" aria-label="Soirée des Lanternes">
-                        <h4>Soirée des Lanternes</h4>
+                        <h4 data-key="ucec_credit_event1_title">Soirée des Lanternes</h4>
                         <img src="images/activite1.jpg" alt="activite1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                     </div>
                     <div class="detail-card" role="group" aria-label="Activité universitaire">
-                        <h4>Activité universitaire</h4>
+                        <h4 data-key="ucec_credit_event2_title">Activité universitaire</h4>
                         <img src="images/activite2.jpg" alt="activite2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                     </div>
                 </div>
@@ -260,39 +261,39 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
             </div>
 
             <div class="research-content" id="expoeaji" role="tabpanel" aria-labelledby="expoeaji-tab">
-                <h3>Une expo par des jeunes, pour des jeunes et avec des jeunes</h3>
-                <p>Un espace de jeunesse, <br>un art sans frontières, <br>nous ne parlons que de ce que nous aimons.</p>
+                <h3 data-key="expoeaji_title">Une expo par des jeunes, pour des jeunes et avec des jeunes</h3>
+                <p data-key="expoeaji_text">Un espace de jeunesse, <br>un art sans frontières, <br>nous ne parlons que de ce que nous aimons.</p>
 
                 <div class="research-stats" role="group" aria-label="Statistiques de l'exposition EAJI">
                     <div class="stat-item">
-                        <span class="number">22/04/2024</span>
-                        <span class="label">Date</span>
+                        <span class="number" data-key="expoeaji_date">22/04/2024</span>
+                        <span class="label" data-key="expoeaji_date_label">Date</span>
                     </div>
                     <div class="stat-item">
-                        <span class="number">12h~20h</span>
-                        <span class="label">Horaires</span>
+                        <span class="number" data-key="expoeaji_time">12h~20h</span>
+                        <span class="label" data-key="expoeaji_time_label">Horaires</span>
                     </div>
                 </div>
 
                 <div class="research-details">
                     <div class="detail-card" role="group" aria-label="Photo Janice HE">
                         <img src="images/photo1.png" alt="photo1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                        <p>La photographie est une compétence importante qui m'aide à garder mes souvenirs clairs et vivants, et plus important encore, qui me permet de partager avec d'autres le bonheur et la beauté que j'ai vécue. Avec mes photos, j'espere pouvoir vous emmener jusqu'à la captivante partie occidentale de la Chine, un endroit qui m'a vraiment fascine en 2023.
+                        <p data-key="expoeaji_photo1_text">La photographie est une compétence importante qui m'aide à garder mes souvenirs clairs et vivants, et plus important encore, qui me permet de partager avec d'autres le bonheur et la beauté que j'ai vécue. Avec mes photos, j'espere pouvoir vous emmener jusqu'à la captivante partie occidentale de la Chine, un endroit qui m'a vraiment fascine en 2023.
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- JANICE HE</p>
                     </div>
                     <div class="detail-card" role="group" aria-label="Photo Jules HEUZE">
                         <img src="images/photo4.png" alt="photo2" style="max-width:100%; height:auto; display:block; margin:0 auto;"> 
-                        <p>Etudiant à Ivry sur Seine, de par mes deux parents architectes, je me suis rapidement tourné vers la photo d'architecture, en particulier la photo des grands ensembles et bâtiments de banlieues, des pépites architecturales quel on oublie souvent que j'ai choisi de mettre en lumière. 
+                        <p data-key="expoeaji_photo2_text">Etudiant à Ivry sur Seine, de par mes deux parents architectes, je me suis rapidement tourné vers la photo d'architecture, en particulier la photo des grands ensembles et bâtiments de banlieues, des pépites architecturales quel on oublie souvent que j'ai choisi de mettre en lumière. 
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--Jules HEUZE</p>
                     </div>
                     <div class="detail-card" role="group" aria-label="Photo MBY">
                         <img src="images/photo3.png" alt="photo3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                        <p>Mon art n'est pas specialement engagé, j'aime juste partager mes ceuvres avec le public et entendre les differentes interprétations que peuvent avoir les gens sur une meme toile. 
+                        <p data-key="expoeaji_photo3_text">Mon art n'est pas specialement engagé, j'aime juste partager mes ceuvres avec le public et entendre les differentes interprétations que peuvent avoir les gens sur une meme toile. 
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- MBY</p>
                     </div>
                     <div class="detail-card" role="group" aria-label="Photo CLARYSSE">
                         <img src="images/photo2.png" alt="photo4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
-                        <p>Étant en contact avec la peinture depuis petite, ça a vite été une passion à côté de l'école. Les techniques sont infinies et les corps à peindre sont tous uniques alors rien ne se ressemble.
+                        <p data-key="expoeaji_photo4_text">Étant en contact avec la peinture depuis petite, ça a vite été une passion à côté de l'école. Les techniques sont infinies et les corps à peindre sont tous uniques alors rien ne se ressemble.
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- CLARYSSE</p>
                     </div>
                 </div>
