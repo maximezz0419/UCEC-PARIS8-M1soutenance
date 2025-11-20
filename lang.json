@@ -10,7 +10,7 @@
       "subtitle": "Union des Chercheurs et des Étudiants Chinois à Paris VIII",
       "about_section_title": "Explorez Notre Univers",
     "about_slogan": "Échanger · Soutenir · Avancer",
-    "about_description": "L’Union des Chercheurs et des Étudiants Chinois à Paris VIII (UCEC Paris 8) est une association dynamique qui s’engage à bâtir un pont entre les échanges académiques et culturels sino-européens. Notre association organise des conférences, ateliers et activités culturelles pour enrichir la vie universitaire. Nous proposons aussi des sessions de sensibilisation à la prévention des fraudes téléphoniques, accompagnons les étudiants dans leurs démarches administratives et offrons un soutien psychologique. Nous veillons enfin à créer un environnement inclusif et accessible, favorisant l’intégration et l’épanouissement de chaque étudiant.",
+    "about_description": "L’Union des Chercheurs et des Étudiants Chinois de l’Université Paris 8 (UCEC Paris 8) offre un soutien complet aux chercheurs et étudiants chinois de l’université, afin de les aider à réussir leurs études et leur parcours professionnel en France. L’association s’engage à promouvoir les échanges académiques, intellectuels et amicaux entre les étudiants, et apporte une assistance efficace face aux difficultés rencontrées dans les études, le travail et la vie quotidienne. Elle veille à créer un environnement inclusif et accessible, favorisant l’intégration et l’épanouissement de chaque étudiant.\n\n Par ailleurs, nous encourageons activement les projets d’échanges culturels sino-français et valorisons la culture traditionnelle chinoise, en créant des opportunités de dialogue et de partage interculturel. Nous organisons régulièrement des campagnes de prévention contre les arnaques téléphoniques, aidons les étudiants dans leurs démarches administratives et proposons un soutien psychologique. L’association mène également des activités dans les disciplines variées et caractéristiques de l’Université Paris 8, telles que le cinéma, le théâtre, la photographie, les arts plastiques et les langues, contribuant ainsi au développement des échanges culturels et académiques entre la Chine et la France.",
     
     "about_card1_title": "Échanges Sino-Européens",
     "about_card1_text": "Nous organisons des séminaires et ateliers entre l’Université Paris 8 et ses partenaires, favorisant à la fois les échanges académiques et culturels pour enrichir l’expérience des étudiants.",
@@ -42,7 +42,7 @@
     "ucec_credit_event2_title":"Activité universitaire",
 
     "expoeaji_title":"Une expo par des jeunes, pour des jeunes et avec des jeunes",
-    "expoeaji_text":"Un espace de jeunesse, <br>un art sans frontières, <br>nous ne parlons que de ce que nous aimons.",
+    "expoeaji_text":"Un espace de jeunesse, \nun art sans frontières, \nnous ne parlons que de ce que nous aimons.",
     "expoeaji_date":"22/04/2024",
     "expoeaji_date_label":"Date",
     "expoeaji_time":"12h~20h",
@@ -52,25 +52,113 @@
     "expoeaji_photo3_text":"Mon art n'est pas specialement engagé, j'aime juste partager mes ceuvres avec le public et entendre les differentes interprétations que peuvent avoir les gens sur une meme toile. <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- MBY",
     "expoeaji_photo4_text":"Étant en contact avec la peinture depuis petite, ça a vite été une passion à côté de l'école. Les techniques sont infinies et les corps à peindre sont tous uniques alors rien ne se ressemble. <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- CLARYSSE",
 
-    "":"",
-    "":"",
-    "":"",
-    "":"",
-    "":"",
-
-    
-
-
-
-
+    "dinner_title": "Concours du Dîner",
+    "dinner_description": "Activité de préparation de dîners du Nouvel An créatifs par des étudiants à l'étranger. Chaque plat reflète le goût de la maison et la mémoire culturelle, mettant en valeur le partage des traditions et la créativité culinaire des étudiants.",
+    "dinner_stat_dishes_label": "Plats participants",
+    "dinner_stat_students_label": "Étudiants participants",
+    "dinner_stat_votes_label": "Nombre total de votes",
+    "dinner_photo1_text": "À tous les matins d’efforts de l’an passé et à toutes les nuits de douceur.",
+    "dinner_photo2_text": "Les étudiants partagent un dîner du Nouvel An mêlant saveurs du Nord et du Sud, créant une grande famille de bonheur.",
+    "dinner_photo3_text": "Après six ans loin de chez soi, chaque dîner du Nouvel An devient un moment précieux, éveillant la nostalgie et le désir de se retrouver en famille.",
+    "dinner_photo4_text": "Une grande fusion de cuisines. Champagne et coupes brillantes, la nuit du Nouvel An s’éternise.",
 
 
+    "basket_title": "1ère édition du tournoi de basketball - Université Paris-Saclay (UPS)",
+    "basket_description": "Sur le terrain, ils se battent avec énergie, chaque mouvement témoignant de leur passion pour le basketball. Qu'il s'agisse de la coordination lors des transitions offense-défense ou du tir décisif dans les dernières secondes, tout reflète la compétence et l'entente de l'équipe.",
+    "basket_champion_label": "Champion",
+    "basket_second_label": "Deuxième place",
+    "basket_third_label": "Troisième place",
+    "basket_photo1_text": "Shot décisif",
+    "basket_photo2_text": "Élaboration de la tactique",
+    "basket_photo3_text": "Combat pour le rebond",
+    "basket_photo4_text": "Motiver l'équipe",
+
+
+  
+    "qk_title": "Exposition « QIAN KUN » 2023",
+    "qk_intro": "Dans cette exposition d'art, vous entrerez dans le monde oriental de ces plus de 20 artistes chinois et français. Ils démontrent leur compréhension de la philosophie orientale ancienne sous diverses formes artistiques. À travers leurs œuvres, vous réapprendrez à comprendre la nature, le monde et l'univers.",
+    "qk_stat_duration_label": "Durée",
+    "qk_stat_program_label": "Programme total",
+    "qk_stat_artist_label": "Artiste",
+    "qk_section1_title": "Souffle et Grâce",
+    "qk_section1_text": "La danse devient souffle et élégance, un dialogue entre vie et fragilité humaine, révélant l’éternel cycle de l’existence.",
+    "qk_section2_title": "Rituel et Sérénité",
+    "qk_section2_text": "Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.",
+    "qk_section3_title": "Rituel et Sérénité",
+    "qk_section3_text": "Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.",
+    "qk_section4_title": "Probiotics Treatment",
+    "qk_section4_text": "Developing beneficial bacterial treatments to boost coral immune systems and resistance to bleaching.",
+
+    "inspiration_title": "Inspiration Collective",
+
+    "artforum_title": "Exposition artistique transnationale et interculturelle",
+    "artforum_description": "Découvrez les projets curatoriaux de jeunes artistes internationaux et échangez avec eux lors de conférences, sessions Q&A et tables rondes interactives.",
+    "artforum_organizers_label": "Organisateurs",
+    "artforum_organizers_value": "ART CSSA et UCEC Paris 8",
+    "artforum_format_label": "Format",
+    "artforum_format_value": "Diffusion en direct via Tencent Meeting",
+    "artforum_date_label": "Date",
+    "artforum_date_value": "2 juillet 2023 (16h - 18h)",
+    "artforum_contact_label": "Contact",
+    "artforum_contact_value": "Wechat:ARTCSSA",
+    "artforum_speakers_label": "Intervenants",
+    "artforum_associated_label": "Organisateurs associés",
+
+    "qk2_title": "Exposition « QIAN KUN » 2023",
+    "qk2_description": "Dans cette exposition d'art, vous entrerez dans le monde oriental de ces plus de 20 artistes chinois et français. Ils démontrent leur compréhension de la philosophie orientale ancienne sous diverses formes artistiques. À travers leurs œuvres, vous réapprendrez à comprendre la nature, le monde et l'univers.",
+    "qk2_organizers_label": "Organisateurs",
+    "qk2_organizers_value": "Association Esthétique de l’Est et UCEC Paris 8",
+    "qk2_reservation_label": "Réservation",
+    "qk2_reservation_value": "Gratuit - Réservation conseillée",
+    "qk2_address_label": "Adresse",
+    "qk2_contact_label": "Contact",
+    "qk2_dates": "25~26/02/2023",
+    "qk2_dates_label": "Dates",
+    "qk2_hours": "10h - 18h",
+    "qk2_hours_label": "Horaires",
+
+    "contact_title": "Un petit message, une grande rencontre",
+    "contact_team": "L’équipe UCEC Paris 8",
+    "contact_email_label": "E-mail",
+    "contact_phone_label": "Téléphone",
+    "contact_address_label": "Adresse",
+    "contact_hours_label": "Horaires de service",
+    "contact_hours_value": "Du lundi au vendredi : 9h00 – 18h00\nService en ligne : disponible 7j/7",
+    "contact_map_header": "Localisation de l’Association",
+    "contact_map_coordinates": "Adresse : 2 Rue de la Liberté, 93526 Saint-Denis, France\nAccès : Métro Ligne 13 – Saint-Denis Université",
+
+
+    "contactform_name_label": "Nom",
+    "contactform_name_placeholder": "Ex: John Doe",
+    "contactform_email_label": "Email",
+    "contactform_email_placeholder": "example@example.com",
+    "contactform_phone_label": "Téléphone",
+    "contactform_phone_placeholder": "+33 x xx xx xx xx",
+    "contactform_org_label": "Institution / Organisation",
+    "contactform_org_placeholder": "Institution / Organisation",
+    "contactform_type_label": "Type de demande",
+    "contactform_type_option_default": "Sélectionnez un type",
+    "contactform_type_option_collab": "Demande de collaboration",
+    "contactform_type_option_admin": "Question administrative",
+    "contactform_type_option_academic": "Conseil académique",
+    "contactform_type_option_other": "Autre",
+    "contactform_message_label": "Message",
+    "contactform_message_placeholder": "Mettre votre message ici",
+    "contactform_attachment_label": "Pièce jointe",
+    "contactform_attachment_placeholder": "Pièce jointe",
+    "contactform_submit": "Envoyer le message",
 
 
 
     "partnershipLinks": "Partenaires & Sponsors",
-    "footerDescription": "Fondée en 2015, rassemble les chercheurs et étudiants chinois de l’Université Paris 8. Pour plus de photos et de contenus passionnants, vous pouvez visiter notre compte Instagram et notre compte officiel WeChat. L’UCEC Paris 8 vous attend avec impatience !"
-},
+    "footerDescription": "Fondée en 2015, rassemble les chercheurs et étudiants chinois de l'Université Paris 8. Pour plus de photos et de contenus passionnants, vous pouvez visiter notre compte Instagram et notre compte officiel WeChat. L’UCEC Paris 8 vous attend avec impatience !",
+    
+    "newsletter_title": "Informations de l'Ambassade",
+    "newsletter_text": "Restez informé des dernières activités, services et actualités.",
+    "newsletter_btn": "Visiter l'Ambassade de Chine en France",
+    
+    "footer_text": "🌊 © Favoriser l’échange culturel et académique entre étudiants chinois et européens 🌊 Provided by © 2025 UCEC Paris 8"
+  },
 
 
 
@@ -88,10 +176,10 @@
       "subtitle": "巴黎八大中国学者学生联合会",
      "about_section_title": "探索我们的世界",
     "about_slogan": "交流 · 支持 · 前行",
-    "about_description": "巴黎八大中国学者学生联合会（UCEC Paris 8）是一家充满活力的协会，致力于搭建中欧学术与文化交流的桥梁。我们的协会举办讲座、工作坊和文化活动，以丰富大学生活。我们还组织防范电话诈骗的宣传活动，帮助学生处理行政事务，并提供心理支持。我们致力于营造一个包容且无障碍的环境，促进每位学生的融入与发展。",
+    "about_description": "巴黎八大中国学者学生联合会（UCEC Paris 8）为在校中国学者与学生提供全方位的支持，帮助他们在法国取得学业与职业上的成功。协会致力于促进学生之间的学术、思想与友好交流，并为大家在学习、工作与日常生活中遇到的挑战提供有力协助，营造一个包容且无障碍的环境，促进每位学子的融入与发展。\n\n此外，我们积极推动中法文化交流项目，弘扬中华传统文化，为大家创造跨文化对话与分享的机会。定期组织防范电信诈骗的宣传活动，帮助学生处理行政事务，并提供心理支持。协会也持续在巴黎八大多元而特色鲜明的学科领域中开展活动，例如电影、戏剧、摄影、造型艺术和语言等，为促进中法之间的文化与学术互通贡献力量。",
     
     "about_card1_title": "中欧交流",
-    "about_card1_text": "我们与巴黎八大合作伙伴举办研讨会和工作坊，促进学术与文化交流，丰富学生的学习体验。",
+    "about_card1_text": "我们与各合作伙伴举办研讨会和工作坊，促进学术与文化交流，丰富学生的学习体验。",
     
     "about_card2_title": "学生陪伴与支持",
     "about_card2_text": "我们帮助学生处理行政事务，提供心理支持，并分享实用建议，助力成功的大学生活。",
@@ -104,14 +192,14 @@
     "achievement_students": "受帮助的学生人数",
     "achievement_workshops": "校际访问与工作坊次数",
 
-    "ucec_credit":"巴黎八大实践活动与学分兑换 2025",
+    "ucec_credit":"巴黎八大学联实践活动与学分兑换机制 2025",
     "zhongqiu":"中秋待填写 2025",
     "expoeaji":"青少年与跨文化艺术交流展 2024",
     "food":"留法学子年夜饭大赏 2024",
     "basket":"UPS第一届校园篮球赛 2023",
     "qiankun":"《乾坤》展览 2023",
 
-    "ucec_credit_title":"巴黎八大学联正式启动实践活动与学分兑换机制",
+    "ucec_credit_title":"学联正式启动实践活动与学分兑换机制",
     "ucec_credit_text":"2025年，巴黎八大学联与学生事务处正式启动了实践活动与学分兑换机制，以鼓励巴黎八大的中国学生参与志愿服务，并让他们在学业过程中获得承认。",
     "ucec_credit_more_info_label":"更多信息",
     "ucec_credit_more_info_link":"点击此处",
@@ -121,7 +209,7 @@
 
     
     "expoeaji_title": "一场由年轻人发起、面向年轻人、与年轻人共同参与的展览",
-    "expoeaji_text": "一个属于年轻人的空间，一门无国界的艺术，我们只谈论我们热爱的事物。",
+    "expoeaji_text": "一个属于年轻人的空间，\n一门无国界的艺术,\n我们只谈论我们热爱的事物。",
     "expoeaji_date": "2024年4月22日",
     "expoeaji_date_label": "日期",
     "expoeaji_time": "12:00~20:00",
@@ -133,25 +221,112 @@
 
 
 
-    "":"",
-    "":"",
-    "":"",
-    "":"",
-    "":"",
-    "":"",
-
-    
-
-
-
+   "dinner_title": "2024年夜饭大赏",
+    "dinner_description": "海外学生共同制作创意新年晚宴的活动。每道菜都承载着家的味道和文化记忆，体现着传统分享与学生们的创意料理精神。",
+    "dinner_stat_dishes_label": "参赛菜品",
+    "dinner_stat_students_label": "参与学生",
+    "dinner_stat_votes_label": "总投票数",
+    "dinner_photo1_text": "献给过去一年所有清晨的努力与所有夜晚的温柔。",
+    "dinner_photo2_text": "学生们分享了一顿融合南北风味的年夜饭，组成了一个幸福又温暖的大家庭。",
+    "dinner_photo3_text": "离家六年，每一次年夜饭都变得格外珍贵，唤醒思乡与对团聚的渴望。",
+    "dinner_photo4_text": "一次盛大的年夜饭。香槟与闪亮的酒杯，让新年的夜晚延续得更久。",
 
 
+    "basket_title": "巴黎萨克雷大学（UPS）第一届篮球锦标赛",
+    "basket_description": "在球场上，他们全力拼搏，每一个动作都展现出对篮球的热爱。无论是攻防转换中的默契配合，还是最后几秒的关键投篮，都体现出球队的实力与团队默契。",
+    "basket_champion_label": "冠军",
+    "basket_second_label": "亚军",
+    "basket_third_label": "季军",
+    "basket_photo1_text": "关键投篮",
+    "basket_photo2_text": "战术布置",
+    "basket_photo3_text": "争抢篮板",
+    "basket_photo4_text": "激励队友",
+
+
+  
+    "qk_title": "《乾坤》艺术展 2023",
+    "qk_intro": "在这场艺术展中，你将走进二十多位中法艺术家共同构建的东方世界。他们通过多样的艺术形式展现对古老东方哲学的理解。通过他们的作品，你将重新认识自然、世界与宇宙。",
+    "qk_stat_duration_label": "持续天数",
+    "qk_stat_program_label": "总展览项目数",
+    "qk_stat_artist_label": "艺术家人数",
+    "qk_section1_title": "气息与优雅",
+    "qk_section1_text": "舞蹈化作呼吸与优雅，与生命及人类脆弱性展开对话，揭示存在永恒的循环。",
+    "qk_section2_title": "仪式与静谧",
+    "qk_section2_text": "沉浸式茶道体验，带来冥想般的片刻，象征着对生命循环的平静接纳。",
+    "qk_section3_title": "仪式与静谧",
+    "qk_section3_text": "沉浸式茶道体验，带来冥想般的片刻，象征着对生命循环的平静接纳。",
+    "qk_section4_title": "益生菌疗愈",
+    "qk_section4_text": "研发有益细菌疗法，以增强珊瑚免疫系统并提升其抗白化能力。",
+
+    "inspiration_title": "群贤毕至，论道四方",
+
+    "artforum_title": "跨国与跨文化艺术展",
+    "artforum_description": "了解国际青年艺术家的策展项目，并在会议、问答环节和互动圆桌中与他们交流。",
+    "artforum_organizers_label": "主办方",
+    "artforum_organizers_value": "ART CSSA 和 巴黎八大学联",
+    "artforum_format_label": "形式",
+    "artforum_format_value": "直播（腾讯会议）",
+    "artforum_date_label": "日期",
+    "artforum_date_value": "2023年7月2日（16:00 - 18:00）",
+    "artforum_contact_label": "联系方式",
+    "artforum_contact_value": "微信:ARTCSSA",
+    "artforum_speakers_label": "嘉宾",
+    "artforum_associated_label": "合作组织",
+
+    "qk2_title": "《乾坤》艺术展 2023",
+    "qk2_description": "在这场艺术展中，你将走进二十多位中法艺术家共同构建的东方世界。他们通过多样的艺术形式展现对古老东方哲学的理解。通过他们的作品，你将重新认识自然、世界与宇宙。",
+    "qk2_organizers_label": "主办方",
+    "qk2_organizers_value": "东方美术协会 和 巴黎八大学联",
+    "qk2_reservation_label": "预约",
+    "qk2_reservation_value": "免费 - 建议提前预约",
+    "qk2_address_label": "地址",
+    "qk2_contact_label": "联系方式",
+    "qk2_dates": "2月25~26日",
+    "qk2_dates_label": "日期",
+    "qk2_hours": "10:00 - 18:00",
+    "qk2_hours_label": "时间",
+
+  
+    "contact_title": "一纸微言，心契若兰",
+    "contact_team": "巴黎八大学联团队",
+    "contact_email_label": "电子邮箱",
+    "contact_phone_label": "电话",
+    "contact_address_label": "地址",
+    "contact_hours_label": "服务时间",
+    "contact_hours_value": "周一至周五：9:00 – 18:00\n在线服务：随时可用",
+    "contact_map_header": "协会位置",
+    "contact_map_coordinates": "地址：2 Rue de la Liberté, 93526 Saint-Denis, France\n交通：地铁13号线 – Saint-Denis Université站",
+
+
+
+    "contactform_name_label": "姓名",
+    "contactform_name_placeholder": "例如：张三",
+    "contactform_email_label": "电子邮箱",
+    "contactform_phone_label": "电话",
+    "contactform_phone_placeholder": "+33 x xx xx xx xx",
+    "contactform_org_label": "单位 / 机构",
+    "contactform_org_placeholder": "单位 / 机构",
+    "contactform_type_label": "请求类型",
+    "contactform_type_option_default": "请选择类型",
+    "contactform_type_option_collab": "合作请求",
+    "contactform_type_option_admin": "行政问题",
+    "contactform_type_option_academic": "学术咨询",
+    "contactform_type_option_other": "其他",
+    "contactform_message_label": "留言内容",
+    "contactform_message_placeholder": "在此输入您的留言",
+    "contactform_attachment_label": "附件",
+    "contactform_attachment_placeholder": "附件",
+    "contactform_submit": "发送留言",
 
 
 
 
     "partnershipLinks": "合作方与赞助商",
-    "footerDescription": "学联成立于2015年，汇聚在校的中国学者与学生，更多照片与精彩内容可访问Ins以及微信公众号进行探索，巴黎八大学联期待您的加入！"
-    }
+    "footerDescription": "学联成立于2015年，汇聚在校的中国学者与学生，更多照片与精彩内容可访问Ins以及微信公众号进行探索，巴黎八大学联期待您的加入！",
+    "newsletter_title": "大使馆资讯",
+    "newsletter_text": "随时了解最新活动、资讯和新闻。",
+    "newsletter_btn": "访问中国驻法国大使馆",
+    "footer_text": "🌊 © 促进中欧学生文化与学术交流 🌊 制作方© 2025 巴黎八大学联"
+  }
   }
   
