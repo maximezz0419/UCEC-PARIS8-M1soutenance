@@ -50,12 +50,26 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
                     <li><a href="#equipment" data-key="forums">Forums</a></li>
                     <li><a href="#contact" data-key="contact">Contact</a></li>
                     <li><a href="#" id="openModal" class="register-btn" data-key="inscription">Inscription</a></li>
-                    <li><a href="#" id="lang-toggle" aria-label="Changer de langue">🇨🇳</a></li>
-                    <li>
-  <button id="theme-toggle" aria-label="Changer le thème" class="theme-btn">
-    <i class="fa-solid fa-moon"></i>
-  </button>
-</li>
+                    
+                    <!-- 🔹 小人辅助功能菜单 -->
+                    <li class="accessibility-nav">
+                        <button class="accessibility-main-btn" aria-label="Ouvrir le menu d'accessibilité">
+                            <i class="fa-solid fa-user"></i> <!-- 保留原来的小人图标 -->
+                        </button>
+                        <div class="accessibility-menu" aria-hidden="true">
+                            <!-- 放原来的语言和主题按钮 -->
+                            <a href="#" id="lang-toggle" aria-label="Changer de langue">🇨🇳</a>
+                            <button id="theme-toggle" aria-label="Changer le thème" class="theme-btn">
+                                <i class="fa-solid fa-moon"></i>
+                            </button>
+                            <!-- 字体大小 -->
+                            <button id="font-increase" aria-label="Augmenter la taille du texte">A+</button>
+                            <button id="font-decrease" aria-label="Diminuer la taille du texte">A-</button>
+                            <!-- 去背景动画 -->
+                            <button id="reduce-motion" aria-label="Réduire les animations">✨</button>
+                            <!-- 将来可以继续加其他按钮 -->
+                        </div>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -783,6 +797,7 @@ L’association mène également des activités dans les disciplines variées et
         </div>
     </div>
 
+
     <script>
     const modal = document.getElementById('modal');
     document.getElementById('openModal').onclick = () => modal.style.display = 'flex';
@@ -805,6 +820,47 @@ L’association mène également des activités dans les disciplines variées et
         });
     });
     </script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.querySelector('.accessibility-main-btn');
+    const menu = document.querySelector('.accessibility-menu');
+
+    // 点击按钮切换菜单
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation(); // 阻止事件冒泡到 document
+        const isHidden = menu.getAttribute('aria-hidden') === 'true';
+        menu.setAttribute('aria-hidden', !isHidden);
+        menu.style.display = isHidden ? 'block' : 'none';
+    });
+
+    // 点击菜单内部也阻止关闭
+    menu.addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+
+    // 点击页面其他地方关闭菜单
+    document.addEventListener('click', function() {
+        menu.setAttribute('aria-hidden', 'true');
+        menu.style.display = 'none';
+    });
+
+    // 字体大小
+    const body = document.body;
+    document.getElementById('font-increase').addEventListener('click', () => {
+        body.style.fontSize = (parseFloat(getComputedStyle(body).fontSize) + 2) + 'px';
+    });
+    document.getElementById('font-decrease').addEventListener('click', () => {
+        body.style.fontSize = (parseFloat(getComputedStyle(body).fontSize) - 2) + 'px';
+    });
+
+    // 去动画模式
+    document.getElementById('reduce-motion').addEventListener('click', () => {
+        body.classList.toggle('reduce-motion');
+    });
+    });
+    </script>
+
 
 
     <script src="UCEC-Paris8.js"></script>

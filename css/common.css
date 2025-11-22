@@ -11,3 +11,65 @@
 .theme-btn:hover {
   transform: rotate(15deg);
 }
+
+
+.accessibility-nav {
+    position: relative; /* 为子菜单提供定位参照 */
+}
+
+
+.accessibility-main-btn {
+    background-color: #007bff; /* 蓝色圆背景 */
+    color: #fff;               /* 小人图标白色 */
+    border: none;
+    border-radius: 50%;        /* 圆形 */
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.3s ease;
+}
+
+.accessibility-main-btn:hover {
+    transform: none;           /* 取消倾斜 */
+    background-color: #0056b3; /* 悬浮深蓝 */
+}
+
+.accessibility-menu {
+    display: none; /* 默认隐藏 */
+    position: absolute;
+    top: 100%; /* 紧贴按钮下方 */
+    right: 0;   /* 靠右对齐 */
+    flex-direction: column; /* 纵向排列 */
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 5px 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.accessibility-menu a,
+.accessibility-menu button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    text-align: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.accessibility-menu a:hover,
+.accessibility-menu button:hover {
+    background-color: #f0f0f0;
+}
+
+
+
+/* 去动画模式 */
+.reduce-motion * {
+    transition: none !important;
+    animation: none !important;
+}
