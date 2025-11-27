@@ -77,6 +77,7 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
 
     <div id="message-top" aria-live="polite"></div> <!-- 动态提示区，供辅助阅读器实时更新 -->
 
+<main class="content">
     <!-- ===================== 🏠 首页（英雄区） ===================== -->
     <section id="home" class="hero" role="banner" aria-label="Page d'accueil de l'UCEC Paris 8">
         <div class="hero-content">
@@ -689,6 +690,7 @@ L’association mène également des activités dans les disciplines variées et
             
         </div>
     </section>
+</main>
 
     <footer>
         <div class="footer-content">
@@ -825,6 +827,8 @@ L’association mène également des activités dans les disciplines variées et
     document.addEventListener('DOMContentLoaded', function() {
     const btn = document.querySelector('.accessibility-main-btn');
     const menu = document.querySelector('.accessibility-menu');
+    const body = document.body; // 整个页面
+    const textElements = document.querySelectorAll('h4, h5, h6, p, li, button, a, input, select, textarea');
 
     // 点击按钮切换菜单
     btn.addEventListener('click', function(e) {
@@ -845,14 +849,63 @@ L’association mène également des activités dans les disciplines variées et
         menu.style.display = 'none';
     });
 
-    // 字体大小
-    const body = document.body;
-    document.getElementById('font-increase').addEventListener('click', () => {
-        body.style.fontSize = (parseFloat(getComputedStyle(body).fontSize) + 2) + 'px';
+    // 限制次数：原始为 0，最大放大 +4，最大缩小 -2
+let fontLevel = 0;
+
+// 按钮元素
+const btnIncrease = document.getElementById('font-increase');
+const btnDecrease = document.getElementById('font-decrease');
+
+// 更新按钮状态（变灰 / 可点击）
+function updateFontButtons() {
+    // 最大时禁用放大按钮
+    if (fontLevel >= 4) {
+        btnIncrease.disabled = true;
+        btnIncrease.classList.add('disabled');
+    } else {
+        btnIncrease.disabled = false;
+        btnIncrease.classList.remove('disabled');
+    }
+
+    // 最小时禁用缩小按钮
+    if (fontLevel <= -2) {
+        btnDecrease.disabled = true;
+        btnDecrease.classList.add('disabled');
+    } else {
+        btnDecrease.disabled = false;
+        btnDecrease.classList.remove('disabled');
+    }
+}
+
+// 页面加载时先执行一次
+updateFontButtons();
+
+
+// 字体变大
+btnIncrease.addEventListener('click', () => {
+    if (fontLevel >= 4) return;
+    fontLevel++;
+
+    textElements.forEach(el => {
+        let current = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = (current + 2) + 'px';
     });
-    document.getElementById('font-decrease').addEventListener('click', () => {
-        body.style.fontSize = (parseFloat(getComputedStyle(body).fontSize) - 2) + 'px';
+
+    updateFontButtons(); // 每次调整后更新按钮状态
+});
+
+// 字体变小
+btnDecrease.addEventListener('click', () => {
+    if (fontLevel <= -2) return;
+    fontLevel--;
+
+    textElements.forEach(el => {
+        let current = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = (current - 2) + 'px';
     });
+
+    updateFontButtons(); // 每次调整后更新按钮状态
+});
 
     // 去动画模式
     document.getElementById('reduce-motion').addEventListener('click', () => {

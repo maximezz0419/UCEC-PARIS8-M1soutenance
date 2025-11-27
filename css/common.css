@@ -66,6 +66,11 @@
     background-color: #f0f0f0;
 }
 
+/* 字体限制 */
+.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
 
 
 /* 去动画模式 */
