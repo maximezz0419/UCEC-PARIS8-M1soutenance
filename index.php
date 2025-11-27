@@ -824,94 +824,80 @@ L’association mène également des activités dans les disciplines variées et
     </script>
 
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-    const btn = document.querySelector('.accessibility-main-btn');
-    const menu = document.querySelector('.accessibility-menu');
-    const body = document.body; // 整个页面
-    const textElements = document.querySelectorAll('h4, h5, h6, p, li, button, a, input, select, textarea');
+   document.addEventListener('DOMContentLoaded', function() {
+const btnMenu = document.querySelector('.accessibility-main-btn');
+const menu = document.querySelector('.accessibility-menu');
+const body = document.body;
+const textElements = document.querySelectorAll('h4, h5, h6, p, li, button, a, input, select, textarea');
 
-    // 点击按钮切换菜单
-    btn.addEventListener('click', function(e) {
-        e.stopPropagation(); // 阻止事件冒泡到 document
-        const isHidden = menu.getAttribute('aria-hidden') === 'true';
-        menu.setAttribute('aria-hidden', !isHidden);
-        menu.style.display = isHidden ? 'block' : 'none';
-    });
 
-    // 点击菜单内部也阻止关闭
-    menu.addEventListener('click', function(e) {
-        e.stopPropagation();
-    });
+// 缓存初始字体大小，避免每次点击都重新计算
+const initialFontSizes = Array.from(textElements).map(el => parseFloat(getComputedStyle(el).fontSize));
 
-    // 点击页面其他地方关闭菜单
-    document.addEventListener('click', function() {
-        menu.setAttribute('aria-hidden', 'true');
-        menu.style.display = 'none';
-    });
-
-    // 限制次数：原始为 0，最大放大 +4，最大缩小 -2
+// 字体缩放控制
 let fontLevel = 0;
+const maxLevel = 4;
+const minLevel = -2;
 
-// 按钮元素
 const btnIncrease = document.getElementById('font-increase');
 const btnDecrease = document.getElementById('font-decrease');
 
-// 更新按钮状态（变灰 / 可点击）
-function updateFontButtons() {
-    // 最大时禁用放大按钮
-    if (fontLevel >= 4) {
-        btnIncrease.disabled = true;
-        btnIncrease.classList.add('disabled');
-    } else {
-        btnIncrease.disabled = false;
-        btnIncrease.classList.remove('disabled');
-    }
-
-    // 最小时禁用缩小按钮
-    if (fontLevel <= -2) {
-        btnDecrease.disabled = true;
-        btnDecrease.classList.add('disabled');
-    } else {
-        btnDecrease.disabled = false;
-        btnDecrease.classList.remove('disabled');
-    }
+function adjustFont() {
+    textElements.forEach((el, i) => {
+        el.style.fontSize = (initialFontSizes[i] + fontLevel * 2) + 'px';
+    });
 }
 
-// 页面加载时先执行一次
+function updateFontButtons() {
+    btnIncrease.disabled = fontLevel >= maxLevel;
+    btnDecrease.disabled = fontLevel <= minLevel;
+    btnIncrease.classList.toggle('disabled', fontLevel >= maxLevel);
+    btnDecrease.classList.toggle('disabled', fontLevel <= minLevel);
+}
+
+btnIncrease.addEventListener('click', () => {
+    if (fontLevel < maxLevel) {
+        fontLevel++;
+        adjustFont();
+        updateFontButtons();
+    }
+});
+
+btnDecrease.addEventListener('click', () => {
+    if (fontLevel > minLevel) {
+        fontLevel--;
+        adjustFont();
+        updateFontButtons();
+    }
+});
+
+// 初始化按钮状态
 updateFontButtons();
 
-
-// 字体变大
-btnIncrease.addEventListener('click', () => {
-    if (fontLevel >= 4) return;
-    fontLevel++;
-
-    textElements.forEach(el => {
-        let current = parseFloat(getComputedStyle(el).fontSize);
-        el.style.fontSize = (current + 2) + 'px';
-    });
-
-    updateFontButtons(); // 每次调整后更新按钮状态
+// 小人菜单显示/隐藏逻辑
+btnMenu.addEventListener('click', e => {
+    e.stopPropagation();
+    const isHidden = menu.getAttribute('aria-hidden') === 'true';
+    menu.setAttribute('aria-hidden', !isHidden);
+    menu.style.display = isHidden ? 'block' : 'none';
 });
 
-// 字体变小
-btnDecrease.addEventListener('click', () => {
-    if (fontLevel <= -2) return;
-    fontLevel--;
+menu.addEventListener('click', e => e.stopPropagation());
 
-    textElements.forEach(el => {
-        let current = parseFloat(getComputedStyle(el).fontSize);
-        el.style.fontSize = (current - 2) + 'px';
-    });
-
-    updateFontButtons(); // 每次调整后更新按钮状态
+document.addEventListener('click', () => {
+    menu.setAttribute('aria-hidden', 'true');
+    menu.style.display = 'none';
 });
 
-    // 去动画模式
-    document.getElementById('reduce-motion').addEventListener('click', () => {
-        body.classList.toggle('reduce-motion');
-    });
-    });
+// 去动画模式
+const btnReduceMotion = document.getElementById('reduce-motion');
+btnReduceMotion.addEventListener('click', () => {
+    body.classList.toggle('reduce-motion');
+});
+
+
+});
+
     </script>
 
 

@@ -1,173 +1,165 @@
+document.addEventListener('DOMContentLoaded', () => {
+// =========================
 // Underwater Background Animation
-        const underwaterBg = document.getElementById('underwater-bg');
-        const maxParticles = 15; // 屏幕上最大粒子数
-        let currentParticles = 0; // 当前粒子数量
-        
-        // Simple bubble creation - Reduced number
-        function createBubbles() {
-            for (let i = 0; i < 6; i++) {
-                const bubble = document.createElement('div');
-                bubble.className = 'bubble';
-                bubble.style.width = Math.random() * 10 + 5 + 'px';
-                bubble.style.height = bubble.style.width;
-                bubble.style.left = Math.random() * 100 + '%';
-                bubble.style.animationDelay = Math.random() * 10 + 's';
-                bubble.style.animationDuration = Math.random() * 5 + 8 + 's';
-                underwaterBg.appendChild(bubble);
-            }
-        }
-
-        // Simple ocean particles
-        const MAX_LEAVES = 7; // 屏幕上最多显示枫叶数量
-        function createOceanParticles() {
-            // 当前屏幕上已有的枫叶数量
-            const currentLeaves = underwaterBg.querySelectorAll('.ocean-particle').length;
-
-            for (let i = 0; i < 5; i++) {
-                if (currentLeaves + i >= MAX_LEAVES) break; // 超过上限就停止生成
-
-                const particle = document.createElement('div');
-                particle.className = 'ocean-particle';
-                particle.style.width = Math.random() * 4 + 2 + 'px';
-                particle.style.height = particle.style.width;
-                particle.style.top = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 15 + 's';
-                particle.style.animationDuration = Math.random() * 5 + 12 + 's';
-                underwaterBg.appendChild(particle);
-            }
-        }
-        
+// =========================
+const underwaterBg = document.getElementById('underwater-bg');
 
 
-        // Research Tabs Functionality - Fixed
-        const researchTabs = document.querySelectorAll('.research-tab');
-        const researchContents = document.querySelectorAll('.research-content');
+const MAX_BUBBLES = 6;
+const MAX_PARTICLES = 7;
 
-        if (researchTabs.length > 0 && researchContents.length > 0) {
-            researchTabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    // Remove active class from all tabs and contents
-                    researchTabs.forEach(t => t.classList.remove('active'));
-                    researchContents.forEach(c => c.classList.remove('active'));
+const bubbles = [];
+const particles = [];
 
-                    // Add active class to clicked tab
-                    tab.classList.add('active');
+// 创建固定数量的泡泡
+for (let i = 0; i < MAX_BUBBLES; i++) {
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    resetBubble(bubble);
+    underwaterBg.appendChild(bubble);
+    bubbles.push(bubble);
+}
 
-                    // Show corresponding content
-                    const tabId = tab.getAttribute('data-tab');
-                    const targetContent = document.getElementById(tabId);
-                    if (targetContent) {
-                        targetContent.classList.add('active');
-                    }
-                });
-            });
-        }
+// 创建固定数量的海洋颗粒
+for (let i = 0; i < MAX_PARTICLES; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'ocean-particle';
+    resetParticle(particle);
+    underwaterBg.appendChild(particle);
+    particles.push(particle);
+}
 
-        // Simple initialization
-        createBubbles();
-        createOceanParticles();
+function resetBubble(bubble) {
+    const size = Math.random() * 10 + 5;
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    bubble.style.left = Math.random() * 100 + '%';
+    bubble.style.animationDelay = Math.random() * 10 + 's';
+    bubble.style.animationDuration = Math.random() * 5 + 8 + 's';
+}
 
-        // Simple regeneration
-        setInterval(createBubbles, 20000); // Every 20 seconds
-        setInterval(createOceanParticles, 30000); // Every 30 seconds
+function resetParticle(particle) {
+    const size = Math.random() * 4 + 2;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.top = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 15 + 's';
+    particle.style.animationDuration = Math.random() * 5 + 12 + 's';
+}
 
-        // Mobile menu toggle - Fixed
-        const mobileToggle = document.getElementById('mobile-toggle');
-        const navMenu = document.getElementById('nav-menu');
+// 定时复用动画元素，避免 DOM 堆积
+setInterval(() => {
+    bubbles.forEach(resetBubble);
+    particles.forEach(resetParticle);
+}, 20000);
 
-        if (mobileToggle && navMenu) {
-            mobileToggle.addEventListener('click', () => {
-                mobileToggle.classList.toggle('active');
-                navMenu.classList.toggle('active');
-            });
+// =========================
+// Research Tabs
+// =========================
+const researchTabs = document.querySelectorAll('.research-tab');
+const researchContents = document.querySelectorAll('.research-content');
 
-            // Close mobile menu when clicking on links
-            document.querySelectorAll('.nav-menu a').forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileToggle.classList.remove('active');
-                    navMenu.classList.remove('active');
-                });
-            });
-        }
+if (researchTabs.length > 0 && researchContents.length > 0) {
+    researchTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            researchTabs.forEach(t => t.classList.remove('active'));
+            researchContents.forEach(c => c.classList.remove('active'));
 
-        // Smooth scroll - Fixed
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
+            tab.classList.add('active');
+            const tabId = tab.getAttribute('data-tab');
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) targetContent.classList.add('active');
         });
+    });
+}
 
-        // Navbar scroll effect - Fixed
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (navbar) {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            }
+// =========================
+// Mobile menu toggle
+// =========================
+const mobileToggle = document.getElementById('mobile-toggle');
+const navMenu = document.getElementById('nav-menu');
 
-            // Fade in sections
-            const sections = document.querySelectorAll('.fade-in');
-            sections.forEach(section => {
-                const rect = section.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.8) {
-                    section.classList.add('visible');
-                }
-            });
+if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', () => {
+        mobileToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileToggle.classList.remove('active');
+            navMenu.classList.remove('active');
         });
+    });
+}
 
-        // Form submissions - Fixed with error handling
-        // const contactForm = document.querySelector('.contact-form');
-        // if (contactForm) {
-        //     contactForm.addEventListener('submit', (e) => {
-        //         e.preventDefault();
-        //         alert('Message sent successfully! 🌊 (This is a demo)');
-        //     });
-        // }
-
-        // Newsletter form submission - Fixed with error handling
-        const newsletterForm = document.querySelector('.newsletter-form');
-        if (newsletterForm) {
-            newsletterForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const emailInput = document.querySelector('.newsletter-input');
-                if (emailInput && emailInput.value) {
-                    alert(`Thank you for subscribing! 🐠 We will keep you updated on our ocean discoveries. (This is a demo)`);
-                    emailInput.value = '';
-                }
-            });
-        }
-
-
-        let currentLang = "fr";
-        let translations = {};
-
-        // 载入 JSON 文件
-fetch("lang.json")
-.then(res => res.json())
-.then(data => {
-  translations = data;
+// =========================
+// Smooth scroll
+// =========================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-const toggle = document.getElementById("lang-toggle");
-
-toggle.addEventListener("click", function (e) {
-    e.preventDefault();
-    currentLang = (currentLang === "fr") ? "zh" : "fr";
-    this.innerHTML = (currentLang === "fr") ? "🇨🇳" : "🇫🇷";
-
-  document.querySelectorAll("[data-key]").forEach(el => {
-    const key = el.getAttribute("data-key");
-    if (translations[currentLang] && translations[currentLang][key]) {
-      el.textContent = translations[currentLang][key];
+// =========================
+// Navbar scroll effect + fade-in sections
+// =========================
+window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (navbar) {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
     }
-  });
+
+    const sections = document.querySelectorAll('.fade-in');
+    sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.8) section.classList.add('visible');
+    });
 });
+
+// =========================
+// Newsletter form submission
+// =========================
+const newsletterForm = document.querySelector('.newsletter-form');
+if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = document.querySelector('.newsletter-input');
+        if (emailInput && emailInput.value) {
+            alert(`Thank you for subscribing! 🐠 We will keep you updated on our ocean discoveries. (This is a demo)`);
+            emailInput.value = '';
+        }
+    });
+}
+
+// =========================
+// Language toggle
+// =========================
+let currentLang = "fr";
+let translations = {};
+
+fetch("lang.json")
+    .then(res => res.json())
+    .then(data => { translations = data; });
+
+const toggle = document.getElementById("lang-toggle");
+if (toggle) {
+    toggle.addEventListener("click", function(e) {
+        e.preventDefault();
+        currentLang = (currentLang === "fr") ? "zh" : "fr";
+        this.innerHTML = (currentLang === "fr") ? "🇨🇳" : "🇫🇷";
+
+        document.querySelectorAll("[data-key]").forEach(el => {
+            const key = el.getAttribute("data-key");
+            if (translations[currentLang] && translations[currentLang][key]) {
+                el.textContent = translations[currentLang][key];
+            }
+        });
+    });
+}
+
+
 });

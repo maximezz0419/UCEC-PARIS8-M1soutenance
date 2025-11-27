@@ -1608,7 +1608,8 @@
         .fade-in {
             opacity: 0;
             transform: translateY(60px);
-            transition: all 0.8s ease;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            will-change: opacity, transform; /* 提前告诉浏览器优化这两个属性 */
         }
 
         .fade-in.visible {
