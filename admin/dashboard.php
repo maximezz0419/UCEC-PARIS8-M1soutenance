@@ -1,5 +1,8 @@
 <?php
+// Démarrage de la session pour accéder aux variables de session
 session_start();
+// Vérification : si l'administrateur n'est pas connecté,
+// redirection vers la page de connexion
 if (!isset($_SESSION['admin'])) {
     header('Location: login.php');
     exit;
@@ -18,6 +21,7 @@ if (!isset($_SESSION['admin'])) {
 <div class="container">
 
     <!-- 侧边栏 -->
+    <!-- Barre latérale de navigation -->
     <aside class="sidebar">
         <h2 style="text-align:center; color:#b5895a; margin-bottom:30px;">Admin Panel</h2>
         <a href="dashboard.php" class="active"><i class="fa fa-home"></i> Tableau de bord</a>
@@ -28,11 +32,13 @@ if (!isset($_SESSION['admin'])) {
     </aside>
 
     <!-- 主体内容 -->
+    <!-- Contenu principal -->
     <main class="main">
         <header>
             <h1>Bienvenue, <?= htmlspecialchars($_SESSION['admin']) ?></h1>
         </header>
 
+        <!-- Section principale du tableau de bord -->
         <section style="margin-top:30px;">
             <h2>📊 Tableau de bord</h2>
             <p>Bienvenue sur le panneau d'administration. Utilisez le menu latéral pour gérer les événements, les inscriptions et les étudiants.</p>

@@ -3,7 +3,7 @@ session_start();
 if (!isset($_SESSION['admin'])) { header('Location: login.php'); exit; }
 require '../config.php';
 
-// 添加事件
+// 添加事件 ajout d’un événement
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action']=='add') {
     $titre = trim($_POST['titre'] ?? '');
     $description = trim($_POST['description'] ?? '');
@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     exit;
 }
 
-// 删除事件
+// 删除事件 suppression d’un événement
 if (isset($_GET['delete'])) {
     $id = intval($_GET['delete']);
     $stmt = $pdo->prepare("DELETE FROM evenement WHERE id_event = ?");
@@ -27,7 +27,7 @@ if (isset($_GET['delete'])) {
     exit;
 }
 
-// 获取事件列表
+// 获取事件列表 récupération de la liste des événements
 $stmt = $pdo->query("SELECT * FROM evenement ORDER BY date_debut DESC");
 $events = $stmt->fetchAll();
 ?>
@@ -45,6 +45,7 @@ $events = $stmt->fetchAll();
 <div class="container">
 
     <!-- 侧边栏 -->
+    <!-- Barre latérale de navigation -->
     <aside class="sidebar">
         <h2 style="text-align:center; color:#b5895a; margin-bottom:30px;">Admin Panel</h2>
         <a href="dashboard.php"><i class="fa fa-home"></i> Tableau de bord</a>
@@ -55,6 +56,7 @@ $events = $stmt->fetchAll();
     </aside>
 
     <!-- 主体内容 -->
+    <!-- Contenu principal -->
     <main class="main">
         <h1>Gérer les événements</h1>
 
@@ -66,6 +68,7 @@ $events = $stmt->fetchAll();
         <?php endif; ?>
 
         <!-- 添加活动表单 -->
+        <!-- Formulaire d’ajout d’un événement -->
         <h3>Ajouter un événement</h3>
         <form method="POST" class="form-event">
             <input type="hidden" name="action" value="add">
@@ -79,6 +82,7 @@ $events = $stmt->fetchAll();
         </form>
 
         <!-- 活动列表 -->
+        <!-- Liste des événements -->
         <h3 style="margin-top:20px">Liste des événements</h3>
         <table class="table">
             <thead>

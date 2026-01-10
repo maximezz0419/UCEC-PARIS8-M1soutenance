@@ -19,6 +19,7 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
 <div class="container">
 
     <!-- 侧边栏导航 -->
+    <!-- Barre latérale de navigation -->
     <aside class="sidebar">
         <h2 style="text-align:center; color:#b5895a; margin-bottom:30px;">Admin Panel</h2>
         <a href="dashboard.php"><i class="fa fa-home"></i> Tableau de bord</a>
@@ -29,13 +30,14 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
     </aside>
 
     <!-- 主体内容 -->
+    <!-- Contenu principal -->
     <main class="main">
         <h1>Inscriptions</h1>
 
         <?php
         try {
             if (!$id_event) {
-                // 🔹 未选择活动，显示活动卡片列表
+                // 未选择活动，显示活动卡片列表 un événement n’est pas sélectionné, afficher la liste des cartes d’événements
                 $stmt = $pdo->query("SELECT id_event, titre, date_debut, lieu, capacite FROM evenement ORDER BY date_debut DESC");
                 $events = $stmt->fetchAll();
 
@@ -54,7 +56,7 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
                     echo "<p class='notice'>Aucun événement trouvé.</p>";
                 }
             } else {
-                // 🔹 已选择活动，显示该活动报名学生
+                // 已选择活动，显示该活动报名学生 la liste des étudiants inscrits pour cet événement
                 $stmt = $pdo->prepare("
                     SELECT i.id_inscription, i.date_inscription, i.statut, i.nombre_places, 
                            et.nom, et.prenom, et.email
@@ -66,7 +68,7 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
                 $stmt->execute([$id_event]);
                 $inscriptions = $stmt->fetchAll();
 
-                // 获取活动标题
+                // 获取活动标题 récupérer le titre de l’événement
                 $stmt = $pdo->prepare("SELECT titre FROM evenement WHERE id_event = ?");
                 $stmt->execute([$id_event]);
                 $event = $stmt->fetch();
