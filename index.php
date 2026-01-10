@@ -63,11 +63,11 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
                             <i class="fa-solid fa-universal-access"></i>
                         </button>
                         <div class="accessibility-menu">
-                            <a href="#" id="lang-toggle">🇨🇳</a>
-                            <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
-                            <button id="font-increase">A+</button>
-                            <button id="font-decrease">A-</button>
-                            <button id="reduce-motion">✨</button>
+                            <a href="#" id="lang-toggle" aria-label="Changer la langue">🇨🇳</a>
+                            <button id="theme-toggle" aria-label="Basculer le thème"><i class="fa-solid fa-moon"></i></button>
+                            <button id="font-increase" aria-label="Augmenter la taille de la police">A+</button>
+                            <button id="font-decrease" aria-label="Diminuer la taille de la police">A-</button>
+                            <button id="reduce-motion" aria-label="Réduire les mouvements">✨</button>
                         </div>
                     </div>
                 </ul>
@@ -683,7 +683,7 @@ L’association mène également des activités dans les disciplines variées et
                 <!-- 联系人邮箱 Contact Email -->
                 <div class="form-group">
                     <label for="email" data-key="contactform_email_label">Email</label>
-                    <input type="email" id="email" name="email" placeholder="example@example.com" data-key="contactform_email_placeholder" required>
+                    <input type="email" id="email" name="email" placeholder="example@example.com" data-key="contactform_email_placeholder" aria-describedby="email" required>
                 </div>
 
                 <!-- 联系人电话 Contact Phone -->
@@ -813,11 +813,29 @@ L’association mène également des activités dans les disciplines variées et
             <span class="close" id="closeModal">&times;</span>
             <h2>Formulaire d'inscription</h2>
             <form id="inscription-form">
-                <input type="text" name="nom" placeholder="Nom" required>
-                <input type="text" name="prenom" placeholder="Prénom" required>
-                <input type="email" name="email" placeholder="Email" required>
-                <input type="text" name="telephone" placeholder="Téléphone">
-                <select name="id_event" required>
+                <div class="form-inscription-group">
+                <label for="nom" class="sr-only">Nom</label>
+                <input type="text" id="nom" name="nom" placeholder="Nom" required>
+                </div>
+
+                <div class="form-inscription-group">
+                <label for="prenom" class="sr-only">Prénom</label>
+                <input type="text" id="prenom" name="prenom" placeholder="Prénom" required>
+                </div>
+
+                <div class="form-inscription-group">
+                <label for="email" class="sr-only">Email</label>
+                <input type="email" id="email" name="email" placeholder="Votre e-mail" aria-describedby="email" required>
+                </div>
+
+                <div class="form-inscription-group">
+                <label for="telephone" class="sr-only">Téléphone</label>
+                <input type="text" id="telephone" name="telephone" placeholder="Téléphone">
+                </div>
+
+                <div class="form-inscription-group">
+                <label for="id_event" class="sr-only">Événement</label>
+                <select id="id_event" name="id_event" required>
                     <option value="">-- Sélectionnez un événement --</option>
                     <?php foreach($events as $ev): 
                         // 查询当前活动报名人数 chercher le nombre d'inscriptions pour l'événement actuel
