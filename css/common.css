@@ -13,10 +13,13 @@
 }
 
 
-.accessibility-nav {
-    position: relative;
-    /* 为子菜单提供定位参照 */
+.accessibility-floating {
+    position: fixed;
+    top: 160px;
+    right: 50px;
+    z-index: 9999;
 }
+
 
 
 .accessibility-main-btn {
@@ -33,6 +36,7 @@
     cursor: pointer;
     padding: 0;
     transition: background-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .accessibility-main-btn:hover {

@@ -58,25 +58,18 @@ $events = $pdo->query("SELECT id_event, titre, capacite FROM evenement ORDER BY 
                     
                     <!-- 🔹 小人辅助功能菜单 -->
                     <!-- 🔹 Menu d'accessibilité pour les fonctionnalités supplémentaires -->
-                    <li class="accessibility-nav">
+                    <div class="accessibility-floating">
                         <button class="accessibility-main-btn" aria-label="Ouvrir le menu d'accessibilité">
-                            <i class="fa-solid fa-user"></i> <!-- 保留原来的小人图标 --> <!-- Icône d'utilisateur pour l'accessibilité -->
+                            <i class="fa-solid fa-universal-access"></i>
                         </button>
-                        <div class="accessibility-menu" aria-hidden="true">
-                            <!-- 放原来的语言和主题按钮 -->
-                            <!-- Bouton pour changer la langue -->
-                            <a href="#" id="lang-toggle" aria-label="Changer de langue">🇨🇳</a>
-                            <button id="theme-toggle" aria-label="Changer le thème" class="theme-btn">
-                                <i class="fa-solid fa-moon"></i> <!-- Bouton pour changer le thème (clair/sombre) -->
-                            </button>
-                            <!-- 字体大小 --> <!-- Boutons pour ajuster la taille du texte -->
-                            <button id="font-increase" aria-label="Augmenter la taille du texte">A+</button>
-                            <button id="font-decrease" aria-label="Diminuer la taille du texte">A-</button>
-                            <!-- 去背景动画 --> <!-- Bouton pour réduire les animations -->
-                            <button id="reduce-motion" aria-label="Réduire les animations">✨</button>
-                            <!-- 将来可以继续加其他按钮 --> <!-- Zone extensible pour d'autres fonctionnalités d'accessibilité -->
+                        <div class="accessibility-menu">
+                            <a href="#" id="lang-toggle">🇨🇳</a>
+                            <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+                            <button id="font-increase">A+</button>
+                            <button id="font-decrease">A-</button>
+                            <button id="reduce-motion">✨</button>
                         </div>
-                    </li>
+                    </div>
                 </ul>
             </div>
         </div>
@@ -281,6 +274,7 @@ L’association mène également des activités dans les disciplines variées et
                         <p>À l’issue des jeux, accompagnés par une douce musique au piano et des chants choraux, les étudiants ont transmis chaleur et convivialité à travers leurs voix.</p>
                     </div>
                 </div>
+            </div>
             </div>
 
             <!-- 第三个活动内容 Le contenu de la troisième activité -->
@@ -825,14 +819,14 @@ L’association mène également des activités dans les disciplines variées et
                 <input type="text" name="telephone" placeholder="Téléphone">
                 <select name="id_event" required>
                     <option value="">-- Sélectionnez un événement --</option>
-                    <?php foreach ($events as $ev):
+                    <?php foreach($events as $ev): 
                         // 查询当前活动报名人数 chercher le nombre d'inscriptions pour l'événement actuel
                         $stmt = $pdo->prepare("SELECT COUNT(*) FROM inscription WHERE id_event = ?");
                         $stmt->execute([$ev['id_event']]);
-                        $nombre_inscrits = (int) $stmt->fetchColumn();
+                        $nombre_inscrits = (int)$stmt->fetchColumn();
 
                         $full = $ev['capacite'] > 0 && $nombre_inscrits >= $ev['capacite'];
-                        ?>
+                    ?>
                         <option value="<?= htmlspecialchars($ev['id_event']) ?>" <?= $full ? 'disabled' : '' ?>>
                             <?= htmlspecialchars($ev['titre']) ?> <?= $full ? '(Complet)' : '' ?>
                         </option>

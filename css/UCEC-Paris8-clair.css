@@ -306,7 +306,7 @@ nav.scrolled {
 }
 
 .logo-text {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--text-color);
@@ -407,7 +407,7 @@ nav ul a.active::after {
 
 /* 高级水墨标题 */
 .ink-premium-title {
-    font-family: "Noto Serif SC", serif;
+    font-family: "Noto Serif SC", sans-serif;
     font-size: 5.5rem;
     font-weight: 900;
     letter-spacing: 6px;
@@ -476,7 +476,7 @@ nav ul a.active::after {
 }
 
 .ocean-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 4.8rem;
     font-weight: 800;
     position: relative;
@@ -602,7 +602,7 @@ section {
 }
 
 .section-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 3.5rem;
     font-weight: 700;
     margin-bottom: 60px;
@@ -678,7 +678,7 @@ section {
 }
 
 .about-hero h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 2.8rem;
     font-weight: 700;
     margin-bottom: 30px;
@@ -768,7 +768,7 @@ section {
 }
 
 .about-card h4 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 1.4rem;
     font-weight: 600;
     margin-bottom: 15px;
@@ -829,7 +829,7 @@ section {
 }
 
 .achievement-number {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 3rem;
     font-weight: 800;
     color: var(--text-color);
@@ -967,7 +967,7 @@ section {
 }
 
 .research-content h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 2.2rem;
     font-weight: 700;
     margin-bottom: 30px;
@@ -1073,7 +1073,7 @@ section {
 }
 
 .stat-item .number {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 2rem;
     font-weight: 800;
     color: var(--text-color);
@@ -1182,7 +1182,7 @@ section {
 }
 
 .equipment-category h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 1.6rem;
     font-weight: 700;
     margin-bottom: 20px;
@@ -1245,7 +1245,7 @@ section {
 }
 
 .category-stat .number {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 1.5rem;
     font-weight: 800;
     color: var(--text-color);
@@ -1310,7 +1310,7 @@ section {
 }
 
 .contact-info h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 30px;
@@ -1580,7 +1580,7 @@ footer::before {
 }
 
 .footer-main .logo-footer .logo-text {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 1.8rem;
     font-weight: 700;
     background: linear-gradient(135deg, #a0522d, #9a5e42, #c68938, #aa7259);
@@ -1612,7 +1612,7 @@ footer::before {
 }
 
 .footer-stat .number {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     font-size: 1.8rem;
     font-weight: 800;
     color: #a0522d;
@@ -1634,7 +1634,7 @@ footer::before {
 }
 
 .footer-section h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', sans-serif;
     color: #5c4033;
     /* 深米色标题 */
     margin-bottom: 25px;
