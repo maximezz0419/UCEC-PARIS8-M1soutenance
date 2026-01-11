@@ -1,13 +1,17 @@
 <?php
-// Démarrage de la session pour accéder aux variables de session
 session_start();
-// Vérification : si l'administrateur n'est pas connecté,
-// redirection vers la page de connexion
 if (!isset($_SESSION['admin'])) {
     header('Location: login.php');
     exit;
 }
+
+require '../config.php'; // 连接数据库
+
+// 查询 contact_submissions 未读数量
+$stmt = $pdo->query("SELECT COUNT(*) as unread_count FROM contact_submissions WHERE is_read=0");
+$unread_count = $stmt->fetch()['unread_count'];
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -20,19 +24,25 @@ if (!isset($_SESSION['admin'])) {
 
 <div class="container">
 
-    <!-- 侧边栏 -->
-    <!-- Barre latérale de navigation -->
+    <!-- 左侧菜单 -->
     <aside class="sidebar">
         <h2 style="text-align:center; color:#b5895a; margin-bottom:30px;">Admin Panel</h2>
         <a href="dashboard.php" class="active"><i class="fa fa-home"></i> Tableau de bord</a>
         <a href="evenement.php"><i class="fa fa-calendar-alt"></i> Evénements</a>
         <a href="inscriptions.php"><i class="fa fa-clipboard-list"></i> Inscriptions</a>
         <a href="etudiants.php"><i class="fa fa-user-graduate"></i> Etudiants</a>
+        <!-- 左侧菜单角标 -->
+        <a href="contact-submissions.php">
+            <i class="fa fa-envelope"></i> Mail reçu
+            <?php if($unread_count > 0): ?>
+                <span class="badge"><?= $unread_count ?></span>
+            <?php endif; ?>
+        </a>
+        
         <a href="logout.php"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>
     </aside>
 
     <!-- 主体内容 -->
-    <!-- Contenu principal -->
     <main class="main">
         <header>
             <h1>Bienvenue, <?= htmlspecialchars($_SESSION['admin']) ?></h1>
@@ -41,7 +51,7 @@ if (!isset($_SESSION['admin'])) {
         <!-- Section principale du tableau de bord -->
         <section style="margin-top:30px;">
             <h2>📊 Tableau de bord</h2>
-            <p>Bienvenue sur le panneau d'administration. Utilisez le menu latéral pour gérer les événements, les inscriptions et les étudiants.</p>
+            <p>Bienvenue sur le panneau d'administration. Utilisez le menu latéral pour gérer les événements, les inscriptions, les étudiants et consulter les mails reçus.</p>
 
             <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:30px;">
                 <div class="card">
@@ -63,6 +73,13 @@ if (!isset($_SESSION['admin'])) {
                     <h3>Étudiants</h3>
                     <p>Visualisez la liste complète des étudiants inscrits.</p>
                     <a class="btn" href="etudiants.php">Accéder</a>
+                </div>
+
+                <div class="card">
+                    <i class="fa fa-envelope fa-2x"></i>
+                    <h3>Mail reçu</h3>
+                    <p>Messages non lus : <?= $unread_count ?></p>
+                    <a class="btn" href="contact-submissions.php">Voir les messages</a>
                 </div>
             </div>
         </section>

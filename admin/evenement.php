@@ -3,6 +3,10 @@ session_start();
 if (!isset($_SESSION['admin'])) { header('Location: login.php'); exit; }
 require '../config.php';
 
+// 查询 contact_submissions 未读数量
+$stmt = $pdo->query("SELECT COUNT(*) as unread_count FROM contact_submissions WHERE is_read=0");
+$unread_count = $stmt->fetch()['unread_count'];
+
 // 添加事件 ajout d’un événement
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action']=='add') {
     $titre = trim($_POST['titre'] ?? '');
@@ -52,6 +56,12 @@ $events = $stmt->fetchAll();
         <a href="evenement.php" class="active"><i class="fa fa-calendar-alt"></i> Evénements</a>
         <a href="inscriptions.php"><i class="fa fa-clipboard-list"></i> Inscriptions</a>
         <a href="etudiants.php"><i class="fa fa-user-graduate"></i> Etudiants</a>
+        <a href="contact-submissions.php">
+            <i class="fa fa-envelope"></i> Mail reçu
+            <?php if($unread_count>0): ?>
+                <span class="badge"><?=$unread_count?></span>
+            <?php endif; ?>
+        </a>
         <a href="logout.php"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>
     </aside>
 

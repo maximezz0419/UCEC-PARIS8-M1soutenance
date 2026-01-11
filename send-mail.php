@@ -1,68 +1,111 @@
 <?php
+session_start();
+
+// 显示错误（调试用）
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-require 'phpmailer/src/Exception.php';
-require 'phpmailer/src/PHPMailer.php';
-require 'phpmailer/src/SMTP.php';
+// ================== 数据库环境自动切换 ==================
+if ($_SERVER['SERVER_NAME'] === 'localhost') {
+    // 本地 XAMPP
+    $host = '127.0.0.1';
+    $db   = 'bdd_inscription';
+    $user = 'root';
+    $pass = '';
+    $baseUrl = '/UCEC-Paris8/index.html'; // 本地项目根路径
+} else {
+    // 学校服务器
+    $host = 'localhost';
+    $db   = 'p27_yongjie';
+    $user = 'yongjie';
+    $pass = 'ejfowikwutmeij0';
+    $baseUrl = '/~yongjie/UCEC-Paris8/index.html'; // 按你学校服务器真实路径改
+}
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+$charset = "utf8";
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+    die("数据库连接失败: " . $e->getMessage());
+}
+
+// ================== 处理表单提交 ==================
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
     $name = $_POST['name'] ?? '';
     $email = $_POST['email'] ?? '';
     $organization = $_POST['organization'] ?? '';
     $phone = $_POST['phone'] ?? '';
-    $subject = $_POST['subject'] ?? '';
+    $type = $_POST['type'] ?? '';
     $message = $_POST['message'] ?? '';
-    $attachment = $_FILES['attachment'] ?? null;
+    $attachmentPath = null;
+    $is_read = 0; // 未读
 
-    $mail = new PHPMailer(true);
-    $mail->CharSet = 'UTF-8';      
-    $mail->Encoding = 'base64';    
+    // 处理附件
+if (!empty($_FILES['attachment']['name'])) {
+    if ($_FILES['attachment']['error'] === 0) {
+        $uploadDir = 'uploads/';
+        if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
 
-    try {
-        // Gmail SMTP 配置
-        $mail->isSMTP();
-        $mail->Host       = 'smtp.gmail.com';
-        $mail->SMTPAuth   = true;
-        $mail->Username   = 'paris8.ucec@gmail.com'; // Gmail 邮箱
-        $mail->Password   = 'plhg didi lwiq cxxo';   // Gmail 应用专用密码
-        $mail->SMTPSecure = 'ssl';
-        $mail->Port       = 465;
+        $filename = time() . '_' . basename($_FILES['attachment']['name']);
+        $targetFile = $uploadDir . $filename;
 
-        // 发件人
-        $mail->setFrom('paris8.ucec@gmail.com', '网站消息');
-
-        // 收件人（固定为你自己）
-        $mail->addAddress('paris8.ucec@gmail.com', '管理员');
-
-        // 附件
-        if ($attachment && $attachment['error'] == UPLOAD_ERR_OK) {
-            $mail->addAttachment($attachment['tmp_name'], $attachment['name']);
+        if (move_uploaded_file($_FILES['attachment']['tmp_name'], $targetFile)) {
+            $attachmentPath = $targetFile;
+        } else {
+            die("Erreur lors du déplacement du fichier.");
         }
-
-        // 邮件内容
-        $mail->isHTML(true);
-        $mail->Subject = $subject ?: '网站新消息';
-        $mail->Body    = "
-            <h3>您收到了一条新的站内消息：</h3>
-            <p><b>姓名：</b> {$name}</p>
-            <p><b>邮箱：</b> {$email}</p>
-            <p><b>电话：</b> {$phone}</p>
-            <p><b>组织：</b> {$organization}</p>
-            <p><b>消息：</b><br>{$message}</p>
-        ";
-        $mail->AltBody = "姓名: {$name}\n邮箱: {$email}\n电话: {$phone}\n组织: {$organization}\n消息:\n{$message}";
-
-        // 发送邮件
-        $mail->send();
-        echo "<script>alert('✅ 邮件已成功发送！'); window.location.href='index.html';</script>";
-        exit;
-
-    } catch (Exception $e) {
-        echo "<script>alert('❌ 邮件发送失败: {$mail->ErrorInfo}'); window.location.href='index.html';</script>";
-        exit;
+    } else {
+        die("Erreur d'upload : " . $_FILES['attachment']['error']);
     }
 }
+
+
+    // 插入数据库
+    $stmt = $pdo->prepare("
+    INSERT INTO contact_submissions 
+    (name, email, organization, phone, type, message, attachment, is_read, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, 0, NOW())
+");
+
+$stmt->execute([
+    $name,
+    $email,
+    $organization,
+    $phone,
+    $type,
+    $message,
+    $attachmentPath
+]);
+
+
+    if ($_SERVER['SERVER_NAME'] === 'localhost') {
+    // 本地 XAMPP
+    $baseUrl = '/UCEC-Paris8/';
+} else {
+    // 学校服务器
+    $baseUrl = '/~yongjie/UCEC-Paris8/';
+}
+
+// 处理表单提交
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // ... 之前保存数据和附件的代码 ...
+
+    // 弹窗提示并返回官网
+    echo "<script>
+        alert('✅ 消息已成功发送，我们会尽快与您联系！');
+        window.location.href = '{$baseUrl}';
+    </script>";
+    exit;
+}
+}
+
+?>

@@ -393,3 +393,50 @@ table tr:hover {
     margin: 5px 0;
     color: #555;
 }
+
+/* 以下为contact的css */
+/* 表格样式 */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+.table th {
+    background-color: #f4f4f4;
+    text-align: left;
+}
+
+/* 未读消息颜色加深 */
+tr.unread td {
+    background-color: #ffe5b4; /* 淡橙色，未读强调 */
+    font-weight: bold;
+}
+
+/* 左侧菜单未读角标 - 红底白字，正圆形 */
+.sidebar .badge {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    background-color: #ff0000; /* 红色 */
+    color: #ffffff; /* 白字 */
+    font-size: 0.8rem;
+    border-radius: 50%; /* 正圆形 */
+    margin-left: 8px;
+}
+
+/* 删除按钮换成垃圾桶图标 */
+.delete-btn {
+    color: red;
+    font-size: 1rem;
+    text-decoration: none;
+}
+.delete-btn:hover {
+    text-decoration: none;
+    opacity: 0.7;
+}
