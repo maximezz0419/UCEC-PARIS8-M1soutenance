@@ -1,0 +1,425 @@
+/* ===== 全局 ===== */
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    background-color: #fdf6e3;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ===== 容器 ===== */
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ===== 侧边栏 ===== */
+.sidebar {
+    width: 100%;
+    background-color: #f5e8c7;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.sidebar a {
+    padding: 12px;
+    border-radius: 12px;
+    color: #6b4c1d;
+    font-weight: 500;
+    transition: 0.2s;
+    background-color: #fff8ef;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #e4d4aa;
+    color: #b5895a;
+}
+
+/* ===== 主体内容 ===== */
+.main {
+    flex: 1;
+    padding: 20px;
+    background-color: #fff8ef;
+}
+
+/* ===== 头部 ===== */
+header h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #b5895a;
+}
+
+/* ===== 卡片 ===== */
+.card, .event-card {
+    background-color: #fff3e0;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.card:hover, .event-card:hover {
+    transform: translateY(-4px);
+    background-color: #ffe5b4;
+}
+
+.card h3, .event-card h3 {
+    margin: 10px 0 8px;
+    color: #b5895a;
+}
+
+.card p, .event-card p {
+    font-size: 14px;
+    color: #6b4c1d;
+}
+
+/* ===== 按钮 ===== */
+.btn, .btn-link {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background-color: #b5895a;
+    color: #fff;
+    font-size: 14px;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.btn:hover, .btn-link:hover {
+    background-color: #a67c52;
+}
+
+/* ===== 搜索框 ===== */
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #d1bfa7;
+    font-size: 14px;
+}
+
+.search-form button {
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: none;
+    background-color: #b5895a;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: #a67c52;
+}
+
+/* ===== 表格 ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff3e0;
+}
+
+.table th, .table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e4d4aa;
+}
+
+.table th {
+    background-color: #f5e8c7;
+    color: #6b4c1d;
+}
+
+.table tr:hover {
+    background-color: #ffe5b4;
+}
+
+/* ===== 提示信息 ===== */
+.notice {
+    background-color: #fff3d8;
+    border-left: 5px solid #b5895a;
+    padding: 10px 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #4a3c2a;
+}
+
+/* ===== 返回链接 ===== */
+.back {
+    margin-top: 15px;
+}
+.back a {
+    color: #b5895a;
+    text-decoration: none;
+    font-weight: 500;
+}
+.back a:hover {
+    text-decoration: underline;
+}
+
+/* ===== 学生报名列表 ===== */
+.inscriptions-list {
+    margin-top: 15px;
+    list-style: disc;
+    padding-left: 20px;
+}
+
+/* ===== 活动卡片 ===== */
+.event-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+@media (min-width: 480px) {
+    .event-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (min-width: 768px) {
+    .event-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ===== 登录页面 ===== */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #f9f5ec, #f1e4cc);
+}
+
+.login-card {
+    background-color: #fff8f0;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+}
+
+.login-card h2 {
+    color: #b5895a;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* 表单输入 */
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #d8cbb2;
+    border-radius: 12px;
+    background-color: #fff8f0;
+    font-size: 16px;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: #b5895a;
+    box-shadow: 0 0 8px rgba(181,137,90,0.3);
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background-color: #b5895a;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card button:hover {
+    background-color: #9c6d3d;
+}
+
+/* ===== 邮件列表 ===== */
+tr.unread td {
+    background-color: #ffe5b4;
+    font-weight: bold;
+}
+
+.delete-btn {
+    color: red;
+    font-size: 1rem;
+    text-decoration: none;
+}
+.delete-btn:hover {
+    opacity: 0.7;
+}
+.sidebar .badge {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    background-color: #ff0000;
+    color: #ffffff;
+    font-size: 0.8rem;
+    border-radius: 50%;
+    margin-left: 8px;
+}
+
+/* ===== 邮件查看 ===== */
+.mail-box {
+    padding: 15px;
+    background-color: #fff3e0;
+    border-radius: 16px;
+}
+.mail-content {
+    margin-top: 15px;
+    white-space: pre-wrap;
+    line-height: 1.4;
+}
+
+/* ===== Dashboard 四个分类卡片 ===== */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+@media (min-width: 480px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.dash-card {
+    background-color: #fff3e0;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.dash-card i {
+    color: #b5895a;
+    margin-bottom: 10px;
+}
+
+.dash-card h3 {
+    margin: 10px 0 8px;
+    color: #b5895a;
+}
+
+.dash-card p {
+    font-size: 14px;
+    color: #6b4c1d;
+}
+
+/* 表单卡片样式，手机端友好 */
+.form-card {
+    background-color: #fff3e0;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    margin: 15px 0;
+}
+
+/* form 内的 label 垂直排列 */
+.form-event label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #6b4c1d;
+}
+
+/* 输入框和 textarea 自适应宽度 */
+.form-event input,
+.form-event textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #d1bfa7;
+    font-size: 14px;
+    margin-top: 6px;
+    box-sizing: border-box;
+}
+
+/* textarea 最小高度 */
+.form-event textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+/* 提交按钮 */
+.form-event button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background-color: #b5895a;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form-event button:hover {
+    background-color: #a67c52;
+}
+
+/* 响应式：小屏幕适配 */
+@media (max-width: 480px) {
+    .form-card {
+        padding: 15px;
+    }
+
+    .form-event input,
+    .form-event textarea,
+    .form-event button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

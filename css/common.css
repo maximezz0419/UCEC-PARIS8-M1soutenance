@@ -22,7 +22,7 @@
 
 
 
-.accessibility-main-btn {
+.accessibility-main-button {
     background-color: #007bff;
     /* 蓝色圆背景 */
     color: #fff;
@@ -39,7 +39,7 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-.accessibility-main-btn:hover {
+.accessibility-main-button:hover {
     transform: none;
     /* 取消倾斜 */
     background-color: #0056b3;
@@ -101,7 +101,7 @@
 }
 
 
-/* 真正的无占位屏幕阅读器隐藏 */
+/* 真正的无占位屏幕阅读器隐藏 !important优先级标记*/
 .sr-only {
   position: absolute !important;
   width: 1px !important;

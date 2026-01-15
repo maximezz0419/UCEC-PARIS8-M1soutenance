@@ -56,22 +56,22 @@ setInterval(() => {
 // =========================
 // Research Tabs
 // =========================
-const researchTabs = document.querySelectorAll('.research-tab');
-const researchContents = document.querySelectorAll('.research-content');
+const activiteTabs = document.querySelectorAll('.tabactivites');
+const activiteContents = document.querySelectorAll('.contentactivites');
 
-if (researchTabs.length > 0 && researchContents.length > 0) {
-    researchTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            researchTabs.forEach(t => t.classList.remove('active'));
-            researchContents.forEach(c => c.classList.remove('active'));
+activiteTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        // 移除所有 active
+        activiteTabs.forEach(t => t.classList.remove('active'));
+        activiteContents.forEach(c => c.classList.remove('active'));
 
-            tab.classList.add('active');
-            const tabId = tab.getAttribute('data-tab');
-            const targetContent = document.getElementById(tabId);
-            if (targetContent) targetContent.classList.add('active');
-        });
+        // 给当前点击的加 active
+        tab.classList.add('active');
+        const tabId = tab.getAttribute('data-tab');
+        const targetContent = document.getElementById(tabId);
+        if (targetContent) targetContent.classList.add('active');
     });
-}
+});
 
 // =========================
 // Mobile menu toggle
