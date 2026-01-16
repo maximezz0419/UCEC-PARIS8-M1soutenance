@@ -80,6 +80,11 @@
     background-color: #f0f0f0;
 }
 
+.accessibility-item {
+    list-style: none;
+}
+
+
 /* 字体限制 */
 .disabled {
     opacity: 0.4;
@@ -112,6 +117,28 @@
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+/* 返回顶部按钮样式 */
+#backtotop {
+    position: fixed;
+    bottom: 20px;
+    right: 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #c98643;
+    color: #fff;
+    font-size: 20px;
+    text-align: center;
+    line-height: 50px;
+    cursor: pointer;
+    z-index: 9999;
+    opacity: 0.7;
+}
+
+#backtotop:hover {
+    opacity: 1;
 }
 
 

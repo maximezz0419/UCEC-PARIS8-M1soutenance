@@ -147,99 +147,6 @@ body {
     overflow: hidden;
 }
 
-/* Floating bubbles */
-.bubble {
-    position: absolute;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 60%, transparent 100%);
-    border-radius: 50%;
-    animation: bubbleFloat 15s ease-in-out infinite;
-    pointer-events: none;
-    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.3);
-}
-
-@keyframes bubbleFloat {
-    0% {
-        transform: translateY(100vh) translateX(0px) scale(0);
-        opacity: 0;
-    }
-
-    5% {
-        opacity: 0.6;
-        transform: translateY(95vh) translateX(5px) scale(0.3);
-    }
-
-    15% {
-        opacity: 0.8;
-        transform: translateY(85vh) translateX(-10px) scale(0.6);
-    }
-
-    50% {
-        opacity: 0.9;
-        transform: translateY(50vh) translateX(15px) scale(0.9);
-    }
-
-    85% {
-        opacity: 0.7;
-        transform: translateY(15vh) translateX(-5px) scale(1);
-    }
-
-    95% {
-        opacity: 0.3;
-        transform: translateY(5vh) translateX(10px) scale(1.1);
-    }
-
-    100% {
-        transform: translateY(-5vh) translateX(0px) scale(1.2);
-        opacity: 0;
-    }
-}
-
-/* Ocean particles */
-.ocean-particle {
-    position: absolute;
-    background: radial-gradient(circle, var(--ocean-surface) 0%, rgba(6, 182, 212, 0.4) 50%, transparent 80%);
-    border-radius: 50%;
-    animation: drift 18s ease-in-out infinite;
-    pointer-events: none;
-    opacity: 0.6;
-}
-
-@keyframes drift {
-    0% {
-        transform: translateX(-120px) translateY(20px) rotate(0deg) scale(0.8);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 0.4;
-        transform: translateX(-80px) translateY(10px) rotate(20deg) scale(0.9);
-    }
-
-    30% {
-        opacity: 0.7;
-        transform: translateX(20vw) translateY(-10px) rotate(90deg) scale(1);
-    }
-
-    50% {
-        opacity: 0.8;
-        transform: translateX(50vw) translateY(5px) rotate(180deg) scale(1.1);
-    }
-
-    70% {
-        opacity: 0.6;
-        transform: translateX(80vw) translateY(-15px) rotate(270deg) scale(1);
-    }
-
-    90% {
-        opacity: 0.3;
-        transform: translateX(calc(100vw + 80px)) translateY(-30px) rotate(340deg) scale(0.9);
-    }
-
-    100% {
-        transform: translateX(calc(100vw + 120px)) translateY(-50px) rotate(360deg) scale(0.8);
-        opacity: 0;
-    }
-}
 
 /* Navigation */
 nav {
@@ -396,7 +303,6 @@ nav ul a.active::after {
 .mainsectioncontent {
     text-align: center;
     z-index: 10;
-    animation: fadeInUp 2s ease;
     position: relative;
 }
 
@@ -409,21 +315,7 @@ nav ul a.active::after {
     /* 与亮色一致 */
     font-weight: 900;
     letter-spacing: 6px;
-    color: transparent;
-
-    /* 从浅蓝到青绿的冷光渐变 */
-    background: linear-gradient(180deg,
-            #e0faff 0%,
-            /* 顶部微光 */
-            #89f5ff 40%,
-            /* 中段亮青 */
-            #29bad3 70%,
-            /* 海洋蓝青 */
-            #20778f 100%
-            /* 底部深蓝 */
-        );
-    -webkit-background-clip: text;
-    background-clip: text;
+    color: #e0f7fa;
 
     /* 柔和外发光，略带深度 */
     text-shadow:
@@ -432,42 +324,8 @@ nav ul a.active::after {
         0 8px 30px rgba(0, 0, 0, 0.6);
 
     position: relative;
-    display: inline-block;
-    animation: inkBreath 5s ease-in-out infinite;
-}
+}   
 
-/* 末笔拖影 —— 改为浅蓝柔光 */
-.inkstyle::after {
-    content: "";
-    position: absolute;
-    right: -12px;
-    bottom: 14px;
-    width: 22px;
-    height: 6px;
-    background: linear-gradient(to right,
-            rgba(6, 182, 212, 0.25),
-            rgba(6, 182, 212, 0));
-    filter: blur(5px);
-    opacity: 0.6;
-}
-
-/* 呼吸动画：保持与亮色一致 */
-@keyframes inkBreath {
-    0% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
-
-    50% {
-        transform: translateY(-1px) scale(1.015);
-        opacity: 0.98;
-    }
-
-    100% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
-}
 
 /* ==============================
    🌊 副标题 (暗色模式)
@@ -486,88 +344,8 @@ nav ul a.active::after {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: ripple 3s ease-in-out infinite;
 }
 
-/* 副标题轻微呼吸动画 */
-@keyframes ripple {
-
-    0%,
-    100% {
-        opacity: 0.8;
-        transform: translateY(0px);
-    }
-
-    50% {
-        opacity: 1;
-        transform: translateY(-5px);
-    }
-}
-
-
-/* Scroll Button */
-.scrollbutton {
-    position: absolute;
-    bottom: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-    cursor: pointer;
-    animation: wave 3s ease-in-out infinite;
-    z-index: 10;
-}
-
-.scrollbuttoninner {
-    width: 65px;
-    height: 65px;
-    border: 2px solid var(--ocean-surface);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(6, 182, 212, 0.1);
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-    position: relative;
-}
-
-.scrollbutton:hover .scrollbuttoninner {
-    background: rgba(6, 182, 212, 0.2);
-    transform: scale(1.1);
-    box-shadow: 0 0 40px var(--ocean-surface), inset 0 0 20px rgba(6, 182, 212, 0.3);
-}
-
-.scrollbutton svg {
-    width: 30px;
-    height: 30px;
-    stroke: var(--ocean-surface);
-    animation: bob 2s infinite;
-}
-
-@keyframes wave {
-
-    0%,
-    100% {
-        transform: translateX(-50%) translateY(0);
-    }
-
-    50% {
-        transform: translateX(-50%) translateY(-20px);
-    }
-}
-
-@keyframes bob {
-
-    0%,
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    50% {
-        opacity: 0.7;
-        transform: translateY(8px);
-    }
-}
 
 /* Sections */
 section {
@@ -594,31 +372,6 @@ section {
     background-clip: text;
 }
 
-.sectiontitre::after {
-    content: '';
-    position: absolute;
-    bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--ocean-surface), var(--sea-foam), var(--coral-orange));
-    border-radius: 2px;
-    animation: currentFlow 4s ease-in-out infinite;
-}
-
-@keyframes currentFlow {
-
-    0%,
-    100% {
-        width: 100px;
-    }
-
-    50% {
-        width: 160px;
-    }
-}
-
 /* About Section - Ocean Theme */
 .aboutsection {
     background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(16, 185, 129, 0.08));
@@ -631,30 +384,6 @@ section {
     overflow: hidden;
 }
 
-.aboutsection::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 10 Q25 0 50 10 T100 10 V20 H0 Z" fill="rgba(6,182,212,0.05)"/></svg>') repeat-x;
-    background-size: 200px 40px;
-    animation: waves 8s ease-in-out infinite;
-    pointer-events: none;
-}
-
-@keyframes waves {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    50% {
-        transform: translateX(-100px);
-    }
-}
 
 .aboutmainsection {
     text-align: center;
@@ -1033,31 +762,6 @@ section {
     overflow: hidden;
 }
 
-.sectionforums::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 12 Q25 2 50 12 T100 12 V20 H0 Z" fill="rgba(16,185,129,0.03)"/></svg>') repeat-x;
-    background-size: 180px 35px;
-    animation: gentleFlow 10s ease-in-out infinite;
-    pointer-events: none;
-}
-
-@keyframes gentleFlow {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    50% {
-        transform: translateX(-90px);
-    }
-}
-
 .forumscategories {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -1195,30 +899,6 @@ section {
     overflow: hidden;
 }
 
-.contactinformation::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 15 Q25 5 50 15 T100 15 V20 H0 Z" fill="rgba(16,185,129,0.03)"/></svg>') repeat-x;
-    background-size: 150px 30px;
-    animation: gentleWaves 6s ease-in-out infinite;
-    pointer-events: none;
-}
-
-@keyframes gentleWaves {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    50% {
-        transform: translateX(-75px);
-    }
-}
 
 .contactinformation h3 {
     font-family: 'Playfair Display', sans-serif;
@@ -1332,18 +1012,6 @@ section {
     width: 100%;
 }
 
-.contactform::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 15 Q25 5 50 15 T100 15 V20 H0 Z" fill="rgba(16,185,129,0.05)"/></svg>') repeat-x;
-    background-size: 150px 30px;
-    animation: gentleWaves 6s ease-in-out infinite;
-    pointer-events: none;
-}
 
 /* Form styling - Fixed */
 .infoform {
@@ -1435,18 +1103,6 @@ footer {
     overflow: hidden;
 }
 
-footer::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0 5 Q25 15 50 5 T100 5 V0 H0 Z" fill="rgba(6,182,212,0.03)"/></svg>') repeat-x;
-    background-size: 200px 40px;
-    animation: waves 10s ease-in-out infinite;
-    pointer-events: none;
-}
 
 .footer-content {
     max-width: 1400px;
@@ -1690,32 +1346,6 @@ footer::before {
 
 .bottom a {
     color: white;
-}
-
-/* Animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(60px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.fade-in {
-    opacity: 0;
-    transform: translateY(60px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-    will-change: opacity, transform;
-    /* 提前告诉浏览器优化这两个属性 */
-}
-
-.fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 /* Responsive */
