@@ -9,5 +9,30 @@
             </p>
         </div>
     </section>
+
+    <!-- ===================== 成就与统计 Achievements et statistiques ===================== -->
+    <section class="achievementsgrid" aria-label="Nos réalisations et statistiques">
+        
+        <div class="achievementitem" role="group" aria-label="Nombre total de membres">
+            <div class="achievementnumber">55</div>
+            <div class="achievementlabel" data-key="achievement_members">Membres</br>Totals</div>
+        </div>
+
+        <div class="achievementitem" role="group" aria-label="Nombre d'événements organisés">
+            <div class="achievementnumber">27</div>
+            <div class="achievementlabel" data-key="achievement_events">Événements</br>Organisés</div>
+        </div>
+
+        <div class="achievementitem" role="group" aria-label="Nombre d'étudiants accompagnés">
+            <div class="achievementnumber">426</div>
+            <div class="achievementlabel" data-key="achievement_students">Étudiants</br>Accompagnés</div>
+        </div>
+
+        <div class="achievementitem" role="group" aria-label="Nombre total de visites et d'ateliers">
+            <div class="achievementnumber">16</div>
+            <div class="achievementlabel" data-key="achievement_workshops">Visites &</br>Ateliers</div>
+        </div>
+
+    </section>
     
 <?php require 'footer.php'; ?>

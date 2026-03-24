@@ -154,7 +154,7 @@ table tr:hover {
 }
 
 /* 链接按钮 */
-.btn-link {
+.buttonlink {
     display: inline-block;
     padding: 6px 12px;
     background-color: #b5895a;
@@ -165,7 +165,7 @@ table tr:hover {
     text-decoration: none;
 }
 
-.btn-link:hover {
+.buttonlink:hover {
     background-color: #a67c52;
 }
 
@@ -253,7 +253,7 @@ table tr:hover {
 }
 
 /* 删除按钮 */
-.btn-link {
+.buttonlink {
     display: inline-block;
     padding: 6px 12px;
     background-color: #b5895a;
@@ -264,7 +264,7 @@ table tr:hover {
     transition: 0.2s;
 }
 
-.btn-link:hover {
+.buttonlink:hover {
     background-color: #a67c52;
 }
 
@@ -282,7 +282,7 @@ table tr:hover {
 
 
 /* 登录页面整体 */
-.login-page {
+.loginpage {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -292,7 +292,7 @@ table tr:hover {
 }
 
 /* 登录卡片 */
-.login-card {
+.logincard {
     background-color: #fff8f0;
     padding: 50px 40px;
     border-radius: 16px;
@@ -301,14 +301,14 @@ table tr:hover {
     text-align: center;
 }
 
-.login-card h2 {
+.logincard h2 {
     color: #b5895a;
     margin-bottom: 30px;
     font-size: 28px;
 }
 
 /* 表单输入 */
-.login-card input {
+.logincard input {
     width: 100%;
     padding: 12px 15px;
     margin: 12px 0;
@@ -319,14 +319,14 @@ table tr:hover {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.login-card input:focus {
+.logincard input:focus {
     outline: none;
     border-color: #b5895a;
     box-shadow: 0 0 8px rgba(181, 137, 90, 0.3);
 }
 
 /* 按钮 */
-.login-card button {
+.logincard button {
     width: 100%;
     padding: 14px;
     margin-top: 20px;
@@ -340,7 +340,7 @@ table tr:hover {
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.login-card button:hover {
+.logincard button:hover {
     background-color: #9c6d3d;
 }
 
@@ -360,13 +360,13 @@ table tr:hover {
 
 /* 以下为inscription的css */
 /* 活动卡片样式 */
-.event-cards {
+.eventcards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
     margin-top: 20px;
 }
-.event-card {
+.eventcard {
     background-color: #f5f0e6;
     border-radius: 10px;
     padding: 20px;
@@ -374,15 +374,15 @@ table tr:hover {
     transition: transform 0.2s, box-shadow 0.2s;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
-.event-card:hover {
+.eventcard:hover {
     transform: translateY(-5px);
     box-shadow: 0 6px 15px rgba(0,0,0,0.2);
 }
-.event-card h3 {
+.eventcard h3 {
     margin-top: 0;
     color: #b5895a;
 }
-.event-card p {
+.eventcard p {
     margin: 5px 0;
     color: #555;
 }

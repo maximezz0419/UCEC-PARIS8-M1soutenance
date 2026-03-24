@@ -7,8 +7,8 @@ if (!isset($_SESSION['admin'])) {
 require '../config.php';
 
 // 未读数量
-$stmt = $pdo->query("SELECT COUNT(*) AS unread_count FROM contact_submissions WHERE is_read = 0");
-$unread_count = $stmt->fetch()['unread_count'];
+$stmt = $pdo->query("SELECT COUNT(*) AS unread FROM contact_submissions WHERE is_read = 0");
+$unread = $stmt->fetch()['unread'];
 
 // 所有消息
 $stmt = $pdo->query("SELECT * FROM contact_submissions ORDER BY created_at DESC");
@@ -41,8 +41,8 @@ function openMessage(id){
     <a href="etudiants.php"><i class="fa fa-user-graduate"></i> Etudiants</a>
     <a href="contact-submissions.php" class="active">
         <i class="fa fa-envelope"></i> Mail reçu
-        <?php if($unread_count > 0): ?>
-            <span class="badge"><?=$unread_count?></span>
+        <?php if($unread > 0): ?>
+            <span class="badge"><?=$unread?></span>
         <?php endif; ?>
     </a>
     <a href="logout.php"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>

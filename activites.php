@@ -12,7 +12,7 @@
     <button class="tabactivites" data-tab="zhongqiu" data-key="zhongqiu" role="tab" aria-selected="false" aria-controls="zhongqiu" id="zhongqiu-tab">
         Bienvenue d’automne 2025
     </button>
-    <button class="tabactivites" data-tab="expoeaji" data-key="expoeaji" role="tab" aria-selected="false" aria-controls="expoeaji" id="expoeaji-tab">
+    <button class="tabactivites" data-tab="expoeaji" data-key="expoeaji" role="tab" aria-selected="false" aria-controls="expoeaji" id="echange artistique jeunesse et interculturels-tab">
         Exposition <br>Échange artistique jeunesse et interculturels 2024
     </button>
     <button class="tabactivites" data-tab="food" data-key="food" role="tab" aria-selected="false" aria-controls="food" id="food-tab">
@@ -47,11 +47,11 @@
                 <div class="detailsactivites">
                     <div class="detailcard" role="group" aria-label="Soirée des Lanternes">
                         <h4 data-key="ucec_credit_event1_title">Soirée des Lanternes</h4>
-                        <img src="images/activite1.jpg" alt="activite1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <img src="images/activite1.jpg" alt="Soirée des Lanternes" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                     </div>
                     <div class="detailcard" role="group" aria-label="Activité universitaire">
                         <h4 data-key="ucec_credit_event2_title">Activité universitaire</h4>
-                        <img src="images/activite2.jpg" alt="activite2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <img src="images/activite2.jpg" alt="Activité universitaire" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                     </div>
                 </div>
             </div>
@@ -73,20 +73,20 @@
                 </div>
 
                 <div class="detailsactivites">
-                    <div class="detailcard" role="group" aria-label="中秋活动 1">
-                        <img src="images/zhongqiu1.jpg" alt="zhongqiu1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                    <div class="detailcard" role="group" aria-label="Bienvenue d’automne activité 1">
+                        <img src="images/zhongqiu1.jpg" alt="partagé des exemples de fraudes électroniques" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                         <p>L’UCEC Paris 8 a partagé des exemples de fraudes électroniques, renforçant ainsi de manière globale la sécurité de la vie étudiante en France.</p>
                     </div>
-                    <div class="detailcard" role="group" aria-label="中秋活动 2">
-                        <img src="images/zhongqiu2.jpg" alt="zhongqiu2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                    <div class="detailcard" role="group" aria-label="Bienvenue d’automne activité 2">
+                        <img src="images/zhongqiu2.jpg" alt="discuter et partager leurs expériences de vie en France" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                         <p>Les participants se sont réunis pour discuter et partager leurs expériences de vie en France, dans une ambiance conviviale.</p>
                     </div>
-                    <div class="detailcard" role="group" aria-label="中秋活动 3">
-                        <img src="images/zhongqiu3.jpg" alt="zhongqiu3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                    <div class="detailcard" role="group" aria-label="Bienvenue d’automne activité 3">
+                        <img src="images/zhongqiu3.jpg" alt="trois activités ludiques ont été proposées" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                         <p>Trois activités ludiques ont été proposées, animant la fête tout en permettant aux participants de mieux connaître et apprécier la culture de la Fête de la Mi-Automne.</p>
                     </div>
-                    <div class="detailcard" role="group" aria-label="中秋活动 4">
-                        <img src="images/zhongqiu4.jpg" alt="zhongqiu4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                    <div class="detailcard" role="group" aria-label="Bienvenue d’automne activité 4">
+                        <img src="images/zhongqiu4.jpg" alt="les étudiants ont transmis chaleur et convivialité à travers leurs voix" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                         <p>À l’issue des jeux, accompagnés par une douce musique au piano et des chants choraux, les étudiants ont transmis chaleur et convivialité à travers leurs voix.</p>
                     </div>
                 </div>
@@ -94,11 +94,11 @@
             </div>
 
             <!-- 第三个活动内容 Le contenu de la troisième activité -->
-            <div class="contentactivites" id="expoeaji" role="tabpanel" aria-labelledby="expoeaji-tab">
+            <div class="contentactivites" id="expoeaji" role="tabpanel" aria-labelledby="echange artistique jeunesse et interculturels-tab">
                 <h3 data-key="expoeaji_title">Une expo par des jeunes, pour des jeunes et avec des jeunes</h3>
                 <p style="white-space: pre-line;" data-key="expoeaji_text">Un espace de jeunesse, <br>un art sans frontières, <br>nous ne parlons que de ce que nous aimons.</p>
 
-                <div class="statsactivites" role="group" aria-label="Statistiques de l'exposition EAJI">
+                <div class="statsactivites" role="group" aria-label="Statistiques de l'exposition Échange artistique jeunesse et interculturels">
                     <div class="statinformation">
                         <span class="number" data-key="expoeaji_date">22/04/2024</span>
                         <span class="label" data-key="expoeaji_date_label">Date</span>
@@ -111,22 +111,22 @@
 
                 <div class="detailsactivites">
                     <div class="detailcard" role="group" aria-label="Photo Janice HE">
-                        <img src="images/photo1.png" alt="photo1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <img src="images/photo1.png" alt="les pains" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                         <p data-key="expoeaji_photo1_text">La photographie est une compétence importante qui m'aide à garder mes souvenirs clairs et vivants, et plus important encore, qui me permet de partager avec d'autres le bonheur et la beauté que j'ai vécue. Avec mes photos, j'espere pouvoir vous emmener jusqu'à la captivante partie occidentale de la Chine, un endroit qui m'a vraiment fascine en 2023.
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- JANICE HE</p>
                     </div>
                     <div class="detailcard" role="group" aria-label="Photo Jules HEUZE">
-                        <img src="images/photo4.png" alt="photo2" style="max-width:100%; height:auto; display:block; margin:0 auto;"> 
+                        <img src="images/photo4.png" alt="building" style="max-width:100%; height:auto; display:block; margin:0 auto;"> 
                         <p data-key="expoeaji_photo2_text">Etudiant à Ivry sur Seine, de par mes deux parents architectes, je me suis rapidement tourné vers la photo d'architecture, en particulier la photo des grands ensembles et bâtiments de banlieues, des pépites architecturales quel on oublie souvent que j'ai choisi de mettre en lumière. 
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--Jules HEUZE</p>
                     </div>
                     <div class="detailcard" role="group" aria-label="Photo MBY">
-                        <img src="images/photo3.png" alt="photo3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <img src="images/photo3.png" alt="face" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                         <p data-key="expoeaji_photo3_text">Mon art n'est pas specialement engagé, j'aime juste partager mes ceuvres avec le public et entendre les differentes interprétations que peuvent avoir les gens sur une meme toile. 
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- MBY</p>
                     </div>
                     <div class="detailcard" role="group" aria-label="Photo CLARYSSE">
-                        <img src="images/photo2.png" alt="photo4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+                        <img src="images/photo2.png" alt="ass" style="max-width:100%; height:auto; display:block; margin:0 auto;">
                         <p data-key="expoeaji_photo4_text">Étant en contact avec la peinture depuis petite, ça a vite été une passion à côté de l'école. Les techniques sont infinies et les corps à peindre sont tous uniques alors rien ne se ressemble.
                             <br><br> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- CLARYSSE</p>
                     </div>
@@ -155,20 +155,20 @@
     </div>
 
     <div class="detailsactivites">
-        <div class="detailcard" role="group" aria-label="Photo Food1">
-            <img src="images/Food1.png" alt="Food1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Photo Food 6 dishes">
+            <img src="images/Food1.png" alt="Photo Food 6 dishes" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="dinner_photo1_text">À tous les matins d’efforts de l’an passé et à toutes les nuits de douceur.</p>
         </div>
-        <div class="detailcard" role="group" aria-label="Photo Food2">
-            <img src="images/Food2.jpg" alt="Food2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Photo Food 10 dishes">
+            <img src="images/Food2.jpg" alt="Photo Food 10 dishes 1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="dinner_photo2_text">Les étudiants partagent un dîner du Nouvel An mêlant saveurs du Nord et du Sud, créant une grande famille de bonheur.</p>
         </div>
-        <div class="detailcard" role="group" aria-label="Photo Food3">
-            <img src="images/Food3.jpg" alt="Food3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Photo Food 10 dishes">
+            <img src="images/Food3.jpg" alt="Photo Food 10 dishes 2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="dinner_photo3_text">Après six ans loin de chez soi, chaque dîner du Nouvel An devient un moment précieux, éveillant la nostalgie et le désir de se retrouver en famille.</p>
         </div>
-        <div class="detailcard" role="group" aria-label="Photo Food4">
-            <img src="images/Food4.jpg" alt="Food4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Photo Food 8 dishes">
+            <img src="images/Food4.jpg" alt="Photo Food 8 dishes" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="dinner_photo4_text">Une grande fusion de cuisines. Champagne et coupes brillantes, la nuit du Nouvel An s’éternise.</p>
         </div>
     </div>
@@ -195,20 +195,20 @@
     </div>
 
     <div class="detailsactivites">
-        <div class="detailcard" role="group" aria-label="Photo basket1">
-            <img src="images/basket1.jpg" alt="basket1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Shot décisif">
+            <img src="images/basket1.jpg" alt="Shot décisif" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="basket_photo1_text">Shot décisif</p>
         </div>
-        <div class="detailcard" role="group" aria-label="Photo basket2">
-            <img src="images/basket2.jpg" alt="basket2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Élaboration de la tactique">
+            <img src="images/basket2.jpg" alt="Élaboration de la tactique" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="basket_photo2_text">Élaboration de la tactique</p>
         </div>
-        <div class="detailcard" role="group" aria-label="Photo basket3">
-            <img src="images/basket3.jpg" alt="basket3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Combat pour le rebond">
+            <img src="images/basket3.jpg" alt="Combat pour le rebond" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="basket_photo3_text">Combat pour le rebond</p>
         </div>
-        <div class="detailcard" role="group" aria-label="Photo basket4">
-            <img src="images/basket4.jpg" alt="basket4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+        <div class="detailcard" role="group" aria-label="Motiver l'équipe">
+            <img src="images/basket4.jpg" alt="Motiver l'équipe" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="basket_photo4_text">Motiver l'équipe</p>
         </div>
     </div>
@@ -235,24 +235,24 @@
     </div>
 
     <div class="detailsactivites">
-        <div class="detailcard" role="group" aria-label="Souffle et Grâce">
+        <div class="detailcard" role="group" aria-label="La danse">
             <h4 data-key="qk_section1_title">Souffle et Grâce</h4>
-            <img src="images/Modern_Self1.png" alt="Modern Self1" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <img src="images/Modern_Self1.png" alt="La danse" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="qk_section1_text">La danse devient souffle et élégance, un dialogue entre vie et fragilité humaine, révélant l’éternel cycle de l’existence.</p>
         </div>
-        <div class="detailcard" role="group" aria-label="Rituel et Sérénité 1">
+        <div class="detailcard" role="group" aria-label="la cérémonie du thé">
             <h4 data-key="qk_section2_title">Rituel et Sérénité</h4>
-            <img src="images/Modern_Self2.png" alt="Modern Self2" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <img src="images/Modern_Self2.png" alt="la cérémonie du thé" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="qk_section2_text">Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.</p>
         </div>
         <div class="detailcard" role="group" aria-label="Rituel et Sérénité 2">
             <h4 data-key="qk_section3_title">Rituel et Sérénité</h4>
-            <img src="images/Modern_Self3.png" alt="Modern Self3" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <img src="images/Modern_Self3.png" alt="Modern Self" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="qk_section3_text">Une expérience immersive de la cérémonie du thé, offrant un moment de méditation et symbolisant l’acceptation paisible du cycle de la vie.</p>
         </div>
         <div class="detailcard" role="group" aria-label="Probiotics Treatment">
             <h4 data-key="qk_section4_title">Probiotics Treatment</h4>
-            <img src="images/Modern_Self4.png" alt="Modern Self4" style="max-width:100%; height:auto; display:block; margin:0 auto;">
+            <img src="images/Modern_Self4.png" alt="Probiotics Treatment" style="max-width:100%; height:auto; display:block; margin:0 auto;">
             <p data-key="qk_section4_text">Developing beneficial bacterial treatments to boost coral immune systems and resistance to bleaching.</p>
         </div>
     </div>

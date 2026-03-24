@@ -65,6 +65,10 @@ body {
     left: -20%;
 }
 
+#acceuil {
+    padding-bottom: 0px; /* 比原来的 120px 小 */
+}
+
 /* ----- Modal 样式 ----- */
 .modal {
     display: none;
@@ -278,12 +282,11 @@ nav ul a.active {
 
 /* Main Section */
 .mainsection {
-    height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    margin-top: 80px;
+    margin-top: 105px;
     background: radial-gradient(ellipse at center, rgba(253, 250, 240, 0.3) 0%, transparent 70%);
 }
 
@@ -507,16 +510,18 @@ section {
 /* Achievements Grid */
 .achievementsgrid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-    margin-top: 60px;
+    grid-template-columns: repeat(4, 160px); /* 固定每个框宽度 */
+    gap: 65px; /* 框间距 */
+    justify-content: center; /* 网格整体居中 */
     position: relative;
     z-index: 1;
 }
 
 .achievementitem {
+    width: 160px;           /* 固定宽度 */
+    height: 160px;          /* 固定高度 → 正方形 */
     text-align: center;
-    padding: 35px 25px;
+    padding: 20px;
     background: rgba(253, 250, 240, 0.85);
     /* 米白半透明背景 */
     border-radius: 20px;
@@ -525,17 +530,6 @@ section {
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
-}
-
-.achievementitem::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: rgba(0, 0, 0, 0.1);
-    /* 浅灰装饰条 */
 }
 
 .achievementitem:hover {
@@ -548,7 +542,7 @@ section {
 
 .achievementnumber {
     font-family: 'Playfair Display', sans-serif;
-    font-size: 3rem;
+    font-size: 2rem;
     font-weight: 800;
     color: var(--text-color);
     /* 深灰文字 */

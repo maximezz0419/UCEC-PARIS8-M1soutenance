@@ -4,8 +4,8 @@ if (!isset($_SESSION['admin'])) { header('Location: login.php'); exit; }
 require '../config.php';
 
 // 查询 contact_submissions 未读数量
-$stmt = $pdo->query("SELECT COUNT(*) as unread_count FROM contact_submissions WHERE is_read=0");
-$unread_count = $stmt->fetch()['unread_count'];
+$stmt = $pdo->query("SELECT COUNT(*) as unread FROM contact_submissions WHERE is_read=0");
+$unread = $stmt->fetch()['unread'];
 
 $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
 ?>
@@ -32,8 +32,8 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
         <a href="etudiants.php"><i class="fa fa-user-graduate"></i> Etudiants</a>
         <a href="contact-submissions.php">
             <i class="fa fa-envelope"></i> Mail reçu
-            <?php if($unread_count>0): ?>
-                <span class="badge"><?=$unread_count?></span>
+            <?php if($unread>0): ?>
+                <span class="badge"><?=$unread?></span>
             <?php endif; ?>
         </a>
         <a href="logout.php"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>
@@ -49,12 +49,12 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
             if (!$id_event) {
                 // 未选择活动，显示活动卡片列表 un événement n’est pas sélectionné, afficher la liste des cartes d’événements
                 $stmt = $pdo->query("SELECT id_event, titre, date_debut, lieu, capacite FROM evenement ORDER BY date_debut DESC");
-                $events = $stmt->fetchAll();
+                $events = $stmt->fetchAll(); // 获取所有的活动
 
                 if ($events) {
-                    echo "<div class='event-cards'>";
-                    foreach ($events as $e) {
-                        echo "<div class='event-card' onclick=\"location.href='?event={$e['id_event']}'\">
+                    echo "<div class='eventcards'>";
+                    foreach ($events as $e) { //z找寻每一个活动
+                        echo "<div class='eventcard' onclick=\"location.href='?event={$e['id_event']}'\">
                                 <h3>" . htmlspecialchars($e['titre']) . "</h3>
                                 <p><i class='fa fa-calendar-alt'></i> " . htmlspecialchars($e['date_debut']) . "</p>
                                 <p><i class='fa fa-map-marker-alt'></i> " . htmlspecialchars($e['lieu']) . "</p>
@@ -97,7 +97,7 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
                                 </tr>
                             </thead>
                             <tbody>";
-                    foreach ($inscriptions as $r) {
+                    foreach ($inscriptions as $r) { // 找寻每一个报名学生
                         echo "<tr>
                                 <td>" . htmlspecialchars($r['id_inscription']) . "</td>
                                 <td>" . htmlspecialchars($r['prenom'] . ' ' . $r['nom']) . "</td>
@@ -113,14 +113,11 @@ $id_event = isset($_GET['event']) ? (int)$_GET['event'] : 0;
 
                 echo "<p class='back'><a href='inscriptions.php'>← Retour à la liste des événements</a></p>";
             }
-        } catch (PDOException $e) {
+        } catch (PDOException $e) { // 抓错误数据，catch les erreurs
             echo "<p class='notice'>Erreur serveur : " . htmlspecialchars($e->getMessage()) . "</p>";
         }
         ?>
-
     </main>
-
 </div>
-
 </body>
 </html>

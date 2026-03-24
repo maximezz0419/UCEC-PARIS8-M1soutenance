@@ -50,31 +50,6 @@ L’association mène également des activités dans les disciplines variées et
     </div>
 
 </div>
-
-<!-- ===================== 成就与统计 Achievements et statistiques ===================== -->
-<section class="achievementsgrid" aria-label="Nos réalisations et statistiques">
-    
-    <div class="achievementitem" role="group" aria-label="Nombre total de membres">
-        <div class="achievementnumber">55</div>
-        <div class="achievementlabel" data-key="achievement_members">Membres Totals</div>
-    </div>
-
-    <div class="achievementitem" role="group" aria-label="Nombre d'événements organisés">
-        <div class="achievementnumber">27</div>
-        <div class="achievementlabel" data-key="achievement_events">Événements Organisés</div>
-    </div>
-
-    <div class="achievementitem" role="group" aria-label="Nombre d'étudiants accompagnés">
-        <div class="achievementnumber">426</div>
-        <div class="achievementlabel" data-key="achievement_students">Étudiants Accompagnés</div>
-    </div>
-
-    <div class="achievementitem" role="group" aria-label="Nombre total de visites et d'ateliers">
-        <div class="achievementnumber">16</div>
-        <div class="achievementlabel" data-key="achievement_workshops">Visites & Ateliers</div>
-    </div>
-
-</section>
 </div>
 </section>
 

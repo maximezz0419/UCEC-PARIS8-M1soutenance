@@ -63,6 +63,7 @@ if (isset($_POST['delete'])) {
 <h1>📧 Détail du message</h1>
 
 <div class="mail-box">
+    <!-- 等价php echo htmlspecialchars($e['xxxxxxx']); 防止XSS攻击 -->
     <p><strong>Nom :</strong> <?=htmlspecialchars($msg['name'])?></p>
 <p><strong>Email :</strong> 
     <a href="mailto:<?=htmlspecialchars($msg['email'])?>">

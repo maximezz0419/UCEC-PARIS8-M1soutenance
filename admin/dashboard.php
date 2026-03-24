@@ -1,4 +1,6 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 session_start();
 if (!isset($_SESSION['admin'])) {
     header('Location: login.php');
@@ -8,8 +10,8 @@ if (!isset($_SESSION['admin'])) {
 require '../config.php'; // 连接数据库
 
 // 查询 contact_submissions 未读数量
-$stmt = $pdo->query("SELECT COUNT(*) as unread_count FROM contact_submissions WHERE is_read=0");
-$unread_count = $stmt->fetch()['unread_count'];
+$stmt = $pdo->query("SELECT COUNT(*) as unread FROM contact_submissions WHERE is_read=0");
+$unread = $stmt->fetch()['unread'];
 ?>
 
 <!DOCTYPE html>
@@ -34,8 +36,8 @@ $unread_count = $stmt->fetch()['unread_count'];
         <!-- 左侧菜单角标 -->
         <a href="contact-submissions.php">
             <i class="fa fa-envelope"></i> Mail reçu
-            <?php if($unread_count > 0): ?>
-                <span class="badge"><?= $unread_count ?></span>
+            <?php if($unread > 0): ?>
+                <span class="badge"><?= $unread ?></span>
             <?php endif; ?>
         </a>
         
@@ -45,6 +47,7 @@ $unread_count = $stmt->fetch()['unread_count'];
     <!-- 主体内容 -->
     <main class="main">
         <header>
+            <!-- 等价php echo htmlspecialchars($_SESSION['admin']); 防止XSS攻击 -->
             <h1>Bienvenue, <?= htmlspecialchars($_SESSION['admin']) ?></h1>
         </header>
 
@@ -78,7 +81,7 @@ $unread_count = $stmt->fetch()['unread_count'];
                 <div class="card">
                     <i class="fa fa-envelope fa-2x"></i>
                     <h3>Mail reçu</h3>
-                    <p>Messages non lus : <?= $unread_count ?></p>
+                    <p>Messages non lus : <?= $unread ?></p>
                     <a class="btn" href="contact-submissions.php">Voir les messages</a>
                 </div>
             </div>

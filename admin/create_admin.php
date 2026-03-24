@@ -1,5 +1,5 @@
 <?php
-// 警告：执行一次即可，执行完建议删除此文件以保障安全 ⚠️ Avertissement : ce script ne doit être exécuté qu’une seule fois.
+// 执行一次即可，执行完建议删除此文件以保障安全
 require '../config.php';
 
 $username = 'admin';      // 管理员用户名 Nom d’utilisateur administrateur

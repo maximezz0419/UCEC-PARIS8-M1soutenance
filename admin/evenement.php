@@ -4,8 +4,8 @@ if (!isset($_SESSION['admin'])) { header('Location: login.php'); exit; }
 require '../config.php';
 
 // 查询 contact_submissions 未读数量
-$stmt = $pdo->query("SELECT COUNT(*) as unread_count FROM contact_submissions WHERE is_read=0");
-$unread_count = $stmt->fetch()['unread_count'];
+$stmt = $pdo->query("SELECT COUNT(*) as unread FROM contact_submissions WHERE is_read=0");
+$unread = $stmt->fetch()['unread'];
 
 // 添加事件 ajout d’un événement
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action']=='add') {
@@ -58,8 +58,8 @@ $events = $stmt->fetchAll();
         <a href="etudiants.php"><i class="fa fa-user-graduate"></i> Etudiants</a>
         <a href="contact-submissions.php">
             <i class="fa fa-envelope"></i> Mail reçu
-            <?php if($unread_count>0): ?>
-                <span class="badge"><?=$unread_count?></span>
+            <?php if($unread>0): ?>
+                <span class="badge"><?=$unread?></span>
             <?php endif; ?>
         </a>
         <a href="logout.php"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>
@@ -95,6 +95,7 @@ $events = $stmt->fetchAll();
         <!-- Liste des événements -->
         <h3 style="margin-top:20px">Liste des événements</h3>
         <table class="table">
+            <!-- 表头 -->
             <thead>
                 <tr>
                     <th>ID</th>
@@ -108,13 +109,14 @@ $events = $stmt->fetchAll();
             <tbody>
             <?php foreach($events as $e): ?>
                 <tr>
+                    <!-- 等价php echo htmlspecialchars($e['xxxxxxx']); 防止XSS攻击 -->
                     <td><?=htmlspecialchars($e['id_event'])?></td>
                     <td><?=htmlspecialchars($e['titre'])?></td>
                     <td><?=htmlspecialchars($e['date_debut'])?></td>
                     <td><?=htmlspecialchars($e['lieu'])?></td>
                     <td><?=htmlspecialchars($e['capacite'])?></td>
                     <td>
-                        <a class="btn-link" href="?delete=<?=htmlspecialchars($e['id_event'])?>" onclick="return confirm('Supprimer cet événement ?')">Supprimer</a>
+                        <a class="buttonlink" href="?delete=<?=htmlspecialchars($e['id_event'])?>" onclick="return confirm('Supprimer cet événement ?')">Supprimer</a>
                     </td>
                 </tr>
             <?php endforeach; ?>

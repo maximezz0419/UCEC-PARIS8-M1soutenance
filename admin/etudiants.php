@@ -11,8 +11,8 @@ if (!isset($_SESSION['admin'])) {
 }
 
 // 查询 contact_submissions 未读数量
-$stmt = $pdo->query("SELECT COUNT(*) as unread_count FROM contact_submissions WHERE is_read=0");
-$unread_count = $stmt->fetch()['unread_count'];
+$stmt = $pdo->query("SELECT COUNT(*) as unread FROM contact_submissions WHERE is_read=0");
+$unread = $stmt->fetch()['unread'];
 ?>
 
 <!DOCTYPE html>
@@ -38,8 +38,8 @@ $unread_count = $stmt->fetch()['unread_count'];
         <a href="etudiants.php" class="active"><i class="fa fa-user-graduate"></i> Etudiants</a>
         <a href="contact-submissions.php">
             <i class="fa fa-envelope"></i> Mail reçu
-            <?php if($unread_count>0): ?>
-                <span class="badge"><?=$unread_count?></span>
+            <?php if($unread>0): ?>
+                <span class="badge"><?=$unread?></span>
             <?php endif; ?>
         </a>
         <a href="logout.php"><i class="fa fa-sign-out-alt"></i> Déconnexion</a>
@@ -102,7 +102,7 @@ $unread_count = $stmt->fetch()['unread_count'];
                             <td>{$e['prenom']}</td>
                             <td>{$e['email']}</td>
                             <td>{$e['telephone']}</td>
-                            <td><a class='btn-link' href='etudiants.php?details={$e['id_etudiant']}'>Voir les inscriptions</a></td>
+                            <td><a class='buttonlink' href='etudiants.php?details={$e['id_etudiant']}'>Voir les inscriptions</a></td>
                           </tr>";
                 }
                 echo "</tbody></table>";

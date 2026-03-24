@@ -34,8 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
-<div class="login-page">
-    <div class="login-card">
+<div class="loginpage">
+    <div class="logincard">
         <h2>Connexion</h2>
         <?php if ($message): ?>
             <p class="notice"><?=htmlspecialchars($message)?></p>
