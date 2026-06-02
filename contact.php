@@ -2,27 +2,27 @@
 
 <!-- ===================== 联系我们部分 Section Contact ===================== -->
     <section id="contact" class="fade-in">
-        <h2 class="sectiontitre" data-key="contact_title">Un petit message, une grande rencontre</h2>
+        <h1 class="sectiontitre" data-key="contact_title">Un petit message, une grande rencontre</h1>
         <div class="contact-container">
             <div class="contactinformation">
-                <h3 data-key="contact_team">L’équipe UCEC Paris 8</h3>
+                <h2 data-key="contact_team">L’équipe UCEC Paris 8</h2>
                 <div class="contactdetails">
 
                     <!-- ===邮箱 Email=== -->
                     <div class="contactdetailsinfo">
-                        <div class="contactdetailsicon">📧</div>
+                        <div class="contactdetailsicon"><i class="fab fa-instagram" style="font-size:28px;"></i></div>
                         <div class="contactdetailstext">
-                            <div class="contactdetailsmoyen" data-key="contact_email_label">E-mail</div>
-                            <div class="contactusefulinfo">paris8.ucec@gmail.com</div>
+                            <div class="contactdetailsmoyen" data-key="contact_ins_label">Instagram</div>
+                            <div class="contactusefulinfo">ucec_parisviii</div>
                         </div>
                     </div>
 
                     <!-- ===电话 Phone=== -->
                     <div class="contactdetailsinfo">
-                        <div class="contactdetailsicon">📞</div>
+                        <div class="contactdetailsicon"><img src="images/wechat.png" style="width: 28px; height: 28px;" alt="wechat logo"></div>
                         <div class="contactdetailstext">
-                            <div class="contactdetailsmoyen" data-key="contact_phone_label">Téléphone</div>
-                            <div class="contactusefulinfo">+33 7 84 95 12 72</div>
+                            <div class="contactdetailsmoyen" data-key="contact_phone_label">Compte Officiel Wechat</div>
+                            <div class="contactusefulinfo">巴黎八大学联UCEC</div>
                         </div>
                     </div>
 

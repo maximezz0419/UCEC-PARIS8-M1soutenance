@@ -3,6 +3,9 @@ require 'config.php'; // 保留数据库连接
 
 // 查询所有活动
 $events = $pdo->query("SELECT * FROM evenement")->fetchAll(PDO::FETCH_ASSOC);
+
+//动态获取当前执行的 PHP 文件名（例如 'about.php', 'index.php'）
+$current_page = basename($_SERVER['SCRIPT_NAME']);
 ?>
 
 <!DOCTYPE html>
@@ -32,7 +35,7 @@ $events = $pdo->query("SELECT * FROM evenement")->fetchAll(PDO::FETCH_ASSOC);
         <div class="nav-container">
             <!-- 首页链接（logo） -->
             <!-- Lien vers la page d'accueil (logo) -->
-            <a href="index.php" class="logo-container" aria-label="Retour à l'accueil">
+            <a class="logo-container">
                 <img src="images/LOGO-PARIS8.jpg" alt="Logo de l'UCEC Paris 8" class="imglogo">
                 <span class="textlogo" data-key="title">UCEC PARIS 8</span>
             </a>
@@ -49,12 +52,39 @@ $events = $pdo->query("SELECT * FROM evenement")->fetchAll(PDO::FETCH_ASSOC);
             <!-- Menu de navigation principal -->
             <div class="navigationmenu" id="navigationmenu">
                 <ul>
-                    <li><a href="index.php" data-key="acceuil">Accueil</a></li>
-                    <li><a href="about.php" data-key="about">À propos</a></li>
-                    <li><a href="activites.php" data-key="activities">Activités</a></li>
-                    <li><a href="forums.php" data-key="forums">Forums</a></li>
-                    <li><a href="contact.php" data-key="contact">Contact</a></li>
-                    <li><a href="#" id="openModal" class="inscrirebutton" data-key="inscription">Inscription</a></li>
+                    <li>
+                        <a href="index.php" data-key="acceuil" 
+                           class="<?php echo ($current_page == 'index.php') ? 'active' : ''; ?>"
+                           <?php echo ($current_page == 'index.php') ? 'aria-current="page"' : ''; ?>>
+                           Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="about.php" data-key="about" 
+                           class="<?php echo ($current_page == 'about.php') ? 'active' : ''; ?>"
+                           <?php echo ($current_page == 'about.php') ? 'aria-current="page"' : ''; ?>>
+                           À propos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="activites.php" data-key="activities" 
+                           class="<?php echo ($current_page == 'activites.php') ? 'active' : ''; ?>"
+                           <?php echo ($current_page == 'activites.php') ? 'aria-current="page"' : ''; ?>>
+                           Activités
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.php" data-key="contact" 
+                           class="<?php echo ($current_page == 'contact.php') ? 'active' : ''; ?>"
+                           <?php echo ($current_page == 'contact.php') ? 'aria-current="page"' : ''; ?>>
+                           Contact
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="openModal" class="inscrirebutton" data-key="inscription">
+                           Evenement
+                        </a>
+                    </li>
                     <!-- 🔹 小人辅助功能菜单 -->
                     <!-- 🔹 Menu d'accessibilité pour les fonctionnalités supplémentaires -->
                     <li class="accessibility-item">

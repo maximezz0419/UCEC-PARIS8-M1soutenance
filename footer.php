@@ -41,23 +41,21 @@
                 </ul>
             </div>
 
-            <div class="sectionfooter">
-                <div class="newsletter">
-                    <div class="newslettertitle" data-key="newsletter_title">Informations de l'Ambassade</div>
+            <div class="newsletter">
+                <div class="newslettertitle" data-key="newsletter_title">COMPTE OFFICIEL WECHAT</div>
+                
+                <div class="newsletter-content">
                     <p class="newslettertext" data-key="newsletter_text">
-                        Restez informé des dernières activités, services et actualités.
+                        Scannez pour suivre nos dernières activités, services et actualités. <br><br>Nom du compte: gh_8bbd303c95f4
                     </p>
-                    <button type="button" class="newsletterbutton" data-key="newsletter_button" onclick="window.open('https://fr.china-embassy.gov.cn/', '_blank')">
-                        Visiter l'Ambassade de Chine en France
-                    </button>
-                    
+                    <img src="images/QRcode.jpg" class="qr-code" alt="wechat qr code" aria-hidden="true">
                 </div>
             </div>
         </div>
 
         <div class="bottom">
             <p data-key="footer_text">🌊 &copy; Favoriser l’échange culturel et académique entre étudiants chinois et européens 🌊
-                Provided by <a href="paris8.ucec@gmail.com" rel="nofollow noopener" data-key="footer_link">© 2025 UCEC Paris 8</a> Tous
+                Provided by <a href="paris8.ucec@gmail.com" rel="nofollow noopener" data-key="footer_link">© 2026 UCEC Paris 8</a> Tous
                 droits réservés</p>
         </div>
     </footer>
@@ -113,8 +111,6 @@
     
 <script src="UCEC-Paris8.js"></script>
 <script src="theme-toggle.js"></script>
-
-
 
 </body>
 

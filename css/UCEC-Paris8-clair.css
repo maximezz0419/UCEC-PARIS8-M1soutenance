@@ -185,12 +185,9 @@ nav.scrolled {
     align-items: center;
     gap: 15px;
     text-decoration: none;
-    transition: all 0.3s ease;
 }
 
-.logo-container:hover {
-    transform: scale(1.05);
-}
+
 
 .logo-svg {
     width: 45px;
@@ -278,6 +275,25 @@ nav ul a.active {
 
 .mobileswitchmenu.active span:nth-child(3) {
     transform: rotate(-45deg) translate(8px, -8px);
+}
+
+.acceuilimages {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.acceuilimages img {
+    flex: 1;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.acceuilimages img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 
 /* Main Section */
@@ -375,20 +391,6 @@ section {
     /* 深灰文字 */
 }
 
-/* About Section */
-.aboutsection {
-    background: rgba(253, 250, 240, 0.85);
-    /* 模块背景米白 */
-    border-radius: 30px;
-    padding: 80px 60px;
-    margin: 0 auto;
-    max-width: 1400px;
-    border: 1px solid rgba(220, 170, 106, 0.8);
-    /* 边框浅米黄 */
-    position: relative;
-    overflow: hidden;
-}
-
 
 /* About Hero */
 .aboutmainsection {
@@ -408,14 +410,60 @@ section {
     letter-spacing: 1px;
 }
 
+/* 容器整体间距 */
+.about-section {
+    text-align: center;
+    padding: 80px 60px;
+    margin: 0 auto;
+    max-width: 1400px;
+    background-color: rgba(253, 250, 240, 0.85);
+}
+
+/* 文字样式优化 */
 .aboutdescription {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
     font-size: 1.2rem;
     line-height: 1.8;
-    color: var(--text-color);
-    /* 深灰文字 */
-    max-width: 800px;
-    margin: 0 auto;
-    font-weight: 400;
+    color: #333;
+    font-family: "Georgia", serif; /* 类似图中的衬线字体 */
+    margin-bottom: 50px;
+}
+
+/* 图片容器布局 */
+.acceuilimages {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* 图片之间的间距 */
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+/* 八角形核心样式 */
+.octagon-wrapper {
+    position: relative;
+    width: 280px;  /* 调整图片大小 */
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 关键：创建八角形形状 */
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+.octagon-wrapper img {
+    width: 100%; /* 留出一点点空间显示背景金色作为边框 */
+    height: 100%;
+    /* 内部图片也要应用同样的裁切 */
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+/* 适配移动端 */
+@media (max-width: 768px) {
+    .octagon-wrapper {
+        width: 200px;
+        height: 200px;
+    }
 }
 
 /* About Grid Cards */
@@ -435,49 +483,9 @@ section {
     border-radius: 25px;
     padding: 40px 30px;
     border: 1px solid rgba(222, 184, 135, 0.8);
-    /* 小卡片边框 */
-    transition: all 0.4s ease;
     text-align: center;
     position: relative;
     overflow: hidden;
-}
-
-.aproposcard::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(0, 0, 0, 0.05) 0%, transparent 70%);
-    /* 光影浅灰 */
-    transform: rotate(45deg);
-    transition: all 0.5s ease;
-    opacity: 0;
-}
-
-.aproposcard:hover::before {
-    opacity: 1;
-    animation: shimmer 0.8s ease;
-}
-
-.aproposcard:hover {
-    transform: translateY(-15px);
-    box-shadow: 0 5px 15px rgba(251, 175, 104, 0.5),
-        0 0 20px rgba(251, 175, 104, 0.3);
-    border-color: rgba(0, 0, 0, 0.1);
-    background: rgba(253, 250, 240, 0.9);
-    /* Hover 略微加深 */
-}
-
-@keyframes shimmer {
-    0% {
-        transform: rotate(45deg) translateY(-100%);
-    }
-
-    100% {
-        transform: rotate(45deg) translateY(100%);
-    }
 }
 
 .aproposcardicon {
@@ -488,23 +496,136 @@ section {
     /* 光影浅灰 */
 }
 
-.aproposcard h4 {
-    font-family: 'Playfair Display', sans-serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    margin-bottom: 15px;
-    color: var(--text-color);
-    /* 深灰文字 */
-    letter-spacing: 0.5px;
-    text-transform: capitalize;
+.about-page-container {
+    background-color: rgba(253, 250, 240, 0.85);
+    
+    /* 💡 核心修改：将顶部的内边距从 60px 加大到 120px，把被遮挡的大标题强制推下来 */
+    padding: 120px 20px 60px 20px; 
+    
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.aproposcard p {
+
+
+/* 统一限制两部分内容的最大宽度并居中，使其完美对齐 */
+.about-width-ctrl {
+    max-width: 1140px; 
+    margin: 0 auto;
+}
+
+/* ================= 2. 精准控制的最上方大框 ================= */
+#about {
+    background-color: rgba(253, 250, 240, 0.85);
+    border: 1px solid #E6D2B8; /* 你的橙金色细边框 */
+    border-radius: 20px;       /* 圆角效果 */
+    padding: 45px 50px;        /* 框内文字的留白间距 */
+    margin-bottom: 50px;       /* 与下方跳出框外的三个卡片保持间距 */
+    box-sizing: border-box;
+}
+
+/* 主卡片内的标语 */
+.aboutmaincard h2 {
+    font-size: 1.6rem;
+    color: #000000;
+    margin-bottom: 25px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* 主卡片内的段落文本 */
+.aboutmaincard .aboutdescription p {
     font-size: 1rem;
-    line-height: 1.7;
-    color: var(--text-color);
-    /* 深灰文字 */
-    font-weight: 400;
+    color: #111111;
+    line-height: 1.65;
+    text-align: left; 
+    margin-bottom: 20px;
+    text-indent: 0 !important; 
+}
+.aboutmaincard .aboutdescription p:last-child {
+    margin-bottom: 0;
+}
+
+/* ================= 3. 下方流式卡片（已彻底脱离大框，在外面自由排版） ================= */
+.aboutflow {
+    display: flex;
+    flex-direction: column;
+    gap: 35px; 
+}
+
+/* 基础行：默认左图右书 */
+.flowrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    width: 100%;
+}
+
+/* 当卡片在左，图片在右时使用（第二行） */
+.flowrow.row-reverse {
+    flex-direction: row-reverse;
+}
+
+/* 三个小特点卡片的独立边框样式 */
+.aproposcard {
+    flex: 1; 
+    background-color: rgba(253, 250, 240, 0.85); 
+    border: 1px solid #ECDCC9;     
+    border-radius: 20px;
+    padding: 25px 30px;
+    box-sizing: border-box;
+}
+
+/* 小卡片标题 */
+.aproposcard h4 {
+    font-size: 1.25rem;
+    color: #000000;
+    margin-bottom: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 小卡片描述文本 */
+.aproposcard p {
+    font-size: 0.95rem;
+    color: #222222;
+    line-height: 1.5;
+    text-align: left;
+    text-indent: 0 !important;
+}
+
+/* 图片容器 */
+.flowimg {
+    width: 260px; 
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 图片自身圆角 */
+.flowimg img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px; 
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .flowrow, .flowrow.row-reverse {
+        flex-direction: column; 
+        gap: 20px;
+    }
+    .flowimg {
+        width: 100%; 
+        max-width: 280px; 
+    }
+    #about {
+        padding: 30px 20px;
+    }
 }
 
 /* Achievements Grid */
@@ -575,6 +696,101 @@ section {
     grid-template-columns: 300px 1fr;
     gap: 60px;
     align-items: start;
+}
+
+/* À VENIR 模块 */
+.avenir-section {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 50px;
+}
+
+/* 标题行 */
+.avenir-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.avenir-header h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* 小标签 badge */
+.badge {
+    padding: 5px 12px;
+    border: 1px solid #d4a373;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #333;
+    background-color: #d8ffac;
+    white-space: nowrap;
+}
+
+/* 文化活动 */
+.badge.culture {
+    background-color: #d8ffac; 
+}
+
+/* 体育活动 */
+.badge.sport {
+    background-color: #f7ad90; 
+}
+
+.badge.sante {
+    background-color: #8df5f2; 
+}
+
+
+/* 卡片容器 */
+.avenir-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border: 1px solid rgba(222, 184, 135, 0.8);
+    border-radius: 18px;
+
+    padding: 20px 25px;
+    background-color: #fdfaf0;
+
+    gap: 25px;
+    transition: all 0.3s ease;
+}
+
+/* 左侧文字 */
+.avenir-text {
+    flex: 1;
+}
+
+.avenir-text h4 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.avenir-text p {
+    margin: 6px 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* 右侧图片 */
+.avenir-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.avenir-image img {
+    width: 100%;
+    max-width: 360px;
+    height: 140px; /* 根据设计图调整 */
+    object-fit: cover;
+
+    border-radius: 14px;
 }
 
 .sidebaractivites {
@@ -777,6 +993,16 @@ section {
     /* 轻微阴影 */
 }
 
+/* 卡片（关键：去掉复杂布局） */
+.activitesante {
+    width: 100%;
+}
+
+.activitesante img {
+    width: 100%;
+    display: block;
+}
+
 
 
 .statinformation {
@@ -972,7 +1198,7 @@ section {
 }
 
 
-.contactinformation h3 {
+.contactinformation h2 {
     font-family: 'Playfair Display', sans-serif;
     font-size: 2rem;
     font-weight: 700;
@@ -1022,7 +1248,7 @@ section {
     font-family: 'Outfit', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #8b5e3c;
+    color: #7a4924;
     /* 标签深米色 */
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -1221,7 +1447,7 @@ footer {
     font-family: 'Playfair Display', sans-serif;
     font-size: 1.8rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #a0522d, #9a5e42, #c68938, #aa7259);
+    background: #ac6a4c;
     /* 深棕到米色 */
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -1326,31 +1552,51 @@ footer {
     display: inline-block;
 }
 
+/* 外层大卡片 */
 .newsletter {
-    background: rgba(245, 245, 220, 0.15);
-    /* 浅米色背景 */
-    border-radius: 20px;
-    padding: 30px;
-    border: 1px solid rgba(222, 184, 135, 0.8);
+    border: 1px solid #D2B48C;
+    border-radius: 40px;
+    padding: 40px;          /* 增加留白，显得更有高级感 */
+    max-width: 800px;       /* 适当加宽以容纳横向布局 */
+    background-color: transparent;
 }
 
+/* 标题：独占一行 */
 .newslettertitle {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #5c4033;
-    /* 深米色标题 */
-    margin-bottom: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #4A3E37;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    margin-bottom: 25px;    /* 标题与下方内容之间的间距 */
+    white-space: nowrap;    /* 确保标题不换行 */
 }
 
+/* 下方并排区域的容器 */
+.newsletter-content {
+    display: flex;          /* 开启弹性布局 */
+    align-items: flex-start;/* 顶部对齐 */
+    justify-content: space-between;
+    gap: 40px;              /* 文字和二维码之间的间距 */
+}
+
+/* 左侧文字占 2/3 */
 .newslettertext {
-    font-size: 0.9rem;
-    color: #5c4033;
-    /* 深米色文字 */
-    margin-bottom: 20px;
+    flex: 2;                /* 占据 2 份空间 */
+    font-size: 15px;
+    color: #4A3E37;
     line-height: 1.6;
+    margin: 0;              /* 移除默认边距 */
+}
+
+/* 右侧二维码占 1/3 */
+.qr-code {
+    flex: 1;                /* 占据 1 份空间 */
+    max-width: 100px;       /* 限制二维码最大宽度 */
+    height: auto;           /* 高度自适应 */
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* 淡淡的阴影 */
 }
 
 .newsletterform {
@@ -1372,25 +1618,6 @@ footer {
 
 .newsletterinput::placeholder {
     color: #8b5e3c;
-}
-
-.newsletterbutton {
-    padding: 12px 20px;
-    background: linear-gradient(135deg, #deb887, #f5f5dc);
-    color: #5c4033;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.newsletterbutton:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(222, 184, 135, 0.3);
 }
 
 .sociallinks {
@@ -1478,6 +1705,8 @@ footer {
         box-shadow: 0 10px 25px rgba(200, 180, 160, 0.25); /* 柔和阴影，增加浮层感 */
     }
 
+    
+
     nav ul {
         flex-direction: column;
         gap: 0;
@@ -1506,13 +1735,13 @@ footer {
         font-size: 1.1rem;
         letter-spacing: 1px;
     }
+    
+    .acceuilimages {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
     section {
         padding: 70px 20px;
-    }
-
-    .aboutsection {
-        padding: 50px 30px;
     }
 
     .aboutgrid {
@@ -1529,6 +1758,26 @@ footer {
         padding: 0 20px;
         grid-template-columns: 1fr;
         gap: 40px;
+    }
+
+    .avenir-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .avenir-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .avenir-image {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .avenir-image img {
+        max-width: 100%;
+        height: auto;
     }
 
     .sidebaractivites {

@@ -17,26 +17,37 @@ activiteTabs.forEach(tab => {
 });
 
 
-// Mobile menu toggle
-const mobileToggle = document.getElementById('mobile-toggle');
-const navMenu = document.getElementById('nav-menu');
+document.addEventListener("DOMContentLoaded", function () {
 
-if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', () => {
-        mobileToggle.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    });
+    //Mobile menu toggle
+    //获取汉堡按钮和导航菜单
+    const mobileToggle = document.getElementById('mobileswitch');
+    const navMenu = document.getElementById('navigationmenu');
+    if (mobileToggle && navMenu) {
 
-    document.querySelectorAll('.nav-menu a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileToggle.classList.remove('active');
-            navMenu.classList.remove('active');
+        //点击汉堡按钮进行切换菜单显示/隐藏
+        mobileToggle.addEventListener('click', () => {
+
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
         });
-    });
-}
+
+        //获取菜单内所有链接只针对 navigationmenu 内部的 a 标签
+        const links = document.querySelectorAll('#navigationmenu a');
+
+        links.forEach(link => {
+            //点击任意菜单项就自动关闭菜单
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    }
+
+});
 
 
-// Newsletter form submission
+//Newsletter form submission
 const newsletterForm = document.querySelector('.newsletter-form');
 if (newsletterForm) {
     newsletterForm.addEventListener('submit', (e) => {

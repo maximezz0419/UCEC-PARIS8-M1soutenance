@@ -5,9 +5,10 @@
     "activities": "ACTIVITÉS",
     "forums": "FORUMS",
     "contact": "CONTACT",
-    "inscription": "Inscription",
+    "inscription": "EVENEMENT",
     "title": "UCEC PARIS 8",
     "subtitle": "Union des Chercheurs et des Étudiants Chinois à Paris VIII",
+    "index_description": "On offre un soutien complet aux chercheurs et étudiants chinois de l’université, afin de les aider à réussir leurs études et leur parcours professionnel en France.",
     "about_section_title": "Explorez Notre Univers",
     "about_slogan": "Échanger · Soutenir · Avancer",
     "about_description": "L’Union des Chercheurs et des Étudiants Chinois de l’Université Paris 8 (UCEC Paris 8) offre un soutien complet aux chercheurs et étudiants chinois de l’université, afin de les aider à réussir leurs études et leur parcours professionnel en France. L’association s’engage à promouvoir les échanges académiques, intellectuels et amicaux entre les étudiants, et apporte une assistance efficace face aux difficultés rencontrées dans les études, le travail et la vie quotidienne. Elle veille à créer un environnement inclusif et accessible, favorisant l’intégration et l’épanouissement de chaque étudiant.\n\n Par ailleurs, nous encourageons activement les projets d’échanges culturels sino-français et valorisons la culture traditionnelle chinoise, en créant des opportunités de dialogue et de partage interculturel. Nous organisons régulièrement des campagnes de prévention contre les arnaques téléphoniques, aidons les étudiants dans leurs démarches administratives et proposons un soutien psychologique. L’association mène également des activités dans les disciplines variées et caractéristiques de l’Université Paris 8, telles que le cinéma, le théâtre, la photographie, les arts plastiques et les langues, contribuant ainsi au développement des échanges culturels et académiques entre la Chine et la France.",
@@ -27,6 +28,16 @@
     "achievement_workshops": "Visites & Ateliers",
 
     "activities_section_title": "Nos Plus Beaux Moments",
+    "upcoming": "À venir",
+    "avenir_activite": "Cycle de ciné-analyse — Séance 1",
+    "avenir_description": "Projection du film suivie d’une analyse collective et d’un échange avec le public.",
+    "avenir_lieu": "Lieu : 60 Rue Réaumur, 75003 Paris",
+    "avenir_date": "Date : 14/06/2026 14h00 - 18h00",
+    "recents": "Récents",
+    "santemental": "Santé mentale",
+    "culture": "Activité culturelle",
+    "sport": "Activité sportive",
+    "sante": "Activité santé",
     "ucec_credit":"Activités pratiques et crédits officiels Univ-Paris8 2025",
     "zhongqiu":"Bienvenue d’automne 2025",
     "expoeaji":"Exposition Échange artistique jeunesse et interculturels 2024",
@@ -120,8 +131,8 @@
 
     "contact_title": "Un petit message, une grande rencontre",
     "contact_team": "L’équipe UCEC Paris 8",
-    "contact_email_label": "E-mail",
-    "contact_phone_label": "Téléphone",
+    "contact_ins_label": "Instagram",
+    "contact_phone_label": "Compte Officiel Wechat",
     "contact_address_label": "Adresse",
     "contact_hours_label": "Horaires de service",
     "contact_hours_value": "Du lundi au vendredi : 9h00 – 18h00\nService en ligne : disponible 7j/7",
@@ -154,11 +165,10 @@
     "partnershipLinks": "Partenaires & Sponsors",
     "footerDescription": "Fondée en 2015, rassemble les chercheurs et étudiants chinois de l'Université Paris 8. Pour plus de photos et de contenus passionnants, vous pouvez visiter notre compte Instagram et notre compte officiel WeChat. L’UCEC Paris 8 vous attend avec impatience !",
     
-    "newsletter_title": "Informations de l'Ambassade",
-    "newsletter_text": "Restez informé des dernières activités, services et actualités.",
-    "newsletter_btn": "Visiter l'Ambassade de Chine en France",
+    "newsletter_title": "COMPTE OFFICIEL WECHAT",
+    "newsletter_text": "Scannez pour suivre nos dernières activités, services et actualités.",
     
-    "footer_text": "🌊 © Favoriser l’échange culturel et académique entre étudiants chinois et européens 🌊 Provided by © 2025 UCEC Paris 8"
+    "footer_text": "🌊 © Favoriser l’échange culturel et académique entre étudiants chinois et européens 🌊 Provided by © 2026 UCEC Paris 8"
   },
 
 
@@ -175,6 +185,7 @@
     "inscription": "活动报名",
     "title": "巴黎八大学联",
     "subtitle": "巴黎第八大学中国学者学生联合会",
+    "index_description": "我们为校内中国学者和学生提供全方位的支持与服务，协助他们在法国的学习、科研及职业发展过程中取得成功。",
     "about_section_title": "探索我们的世界",
     "about_slogan": "交流 · 支持 · 前行",
     "about_description": "巴黎第八大学中国学者学生联合会（UCEC Paris 8）为在校中国学者与学生提供全方位的支持，帮助他们在法国取得学业与职业上的成功。协会致力于促进学生之间的学术、思想与友好交流，并为大家在学习、工作与日常生活中遇到的挑战提供有力协助，营造一个包容且无障碍的环境，促进每位学子的融入与发展。\n\n此外，我们积极推动中法文化交流项目，弘扬中华传统文化，为大家创造跨文化对话与分享的机会。定期组织防范电信诈骗的宣传活动，帮助学生处理行政事务，并提供心理支持。协会也持续在巴黎八大多元而特色鲜明的学科领域中开展活动，例如电影、戏剧、摄影、造型艺术和语言等，为促进中法之间的文化与学术互通贡献力量。",
@@ -194,6 +205,16 @@
     "achievement_workshops": "校际访问与工作坊次数",
 
     "activities_section_title": "我们的精彩瞬间",
+    "upcoming": "活动预告",
+    "avenir_activite": "电影分析系列 — 第1场",
+    "avenir_description": "放映电影，随后进行集体分析和观众交流。",
+    "avenir_lieu": "地点：60 Rue Réaumur, 75003 Paris",
+    "avenir_date": "日期：2026年6月14日 14:00 - 18:00",
+    "recents": "往期活动",
+    "santemental": "心理健康",
+    "culture": "文化",
+    "sport": "运动",
+    "sante": "健康",
     "ucec_credit":"巴黎八大学联实践活动与学分兑换机制 2025",
     "zhongqiu":"中秋迎新 2025",
     "expoeaji":"青少年与跨文化艺术交流展 2024",
@@ -291,8 +312,8 @@
   
     "contact_title": "一纸微言，心契若兰",
     "contact_team": "巴黎八大学联团队",
-    "contact_email_label": "电子邮箱",
-    "contact_phone_label": "电话",
+    "contact_ins_label": "Instagram",
+    "contact_phone_label": "微信公众号",
     "contact_address_label": "地址",
     "contact_hours_label": "服务时间",
     "contact_hours_value": "周一至周五：9:00 – 18:00\n在线服务：随时可用",
@@ -325,10 +346,9 @@
 
     "partnershipLinks": "合作方与赞助商",
     "footerDescription": "学联成立于2015年，汇聚在校的中国学者与学生，更多照片与精彩内容可访问Ins以及微信公众号进行探索，巴黎八大学联期待您的加入！",
-    "newsletter_title": "大使馆资讯",
-    "newsletter_text": "随时了解最新活动、资讯和新闻。",
-    "newsletter_btn": "访问中国驻法国大使馆",
-    "footer_text": "🌊 © 促进中欧学生文化与学术交流 🌊 制作方© 2025 巴黎八大学联"
+    "newsletter_title": "微信公众号",
+    "newsletter_text": "扫码关注我们的最新活动、服务与资讯。",
+    "footer_text": "🌊 © 促进中欧学生文化与学术交流 🌊 制作方© 2026 巴黎八大学联"
   }
 }
   
